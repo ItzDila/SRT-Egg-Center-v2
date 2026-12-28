@@ -121,10 +121,10 @@ export function SuppliersPage() {
 
   return (
     <section className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-4 border-amber-400 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-4 border-brand-400 pb-3">
         <div>
-          <h1 className="text-2xl font-bold text-emerald-950 dark:text-white">Suppliers</h1>
-          <p className="text-sm text-emerald-900/80 dark:text-slate-300">Farms and oil suppliers</p>
+          <h1 className="text-2xl font-bold text-brand-950 dark:text-white">Suppliers</h1>
+          <p className="text-sm text-brand-900/80 dark:text-slate-300">Farms and oil suppliers</p>
         </div>
         <button
           type="button"
@@ -137,7 +137,7 @@ export function SuppliersPage() {
       </div>
 
       {notice && (
-        <div role="status" className="flex items-center gap-2 rounded-xl border border-emerald-400 bg-emerald-100 p-3 text-base font-semibold text-emerald-950 dark:border-emerald-700 dark:bg-emerald-950 dark:text-emerald-100">
+        <div role="status" className="flex items-center gap-2 rounded-xl border border-brand-400 bg-brand-100 p-3 text-base font-semibold text-brand-950 dark:border-brand-700 dark:bg-brand-950 dark:text-brand-100">
           <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
           <span>{notice}</span>
         </div>
@@ -145,20 +145,20 @@ export function SuppliersPage() {
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-3.5 left-3.5 h-5 w-5 text-emerald-900/50 dark:text-slate-400" aria-hidden="true" />
+          <Search className="pointer-events-none absolute top-3.5 left-3.5 h-5 w-5 text-brand-900/50 dark:text-slate-400" aria-hidden="true" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search name, phone, address"
             aria-label="Search suppliers"
-            className="min-h-12 w-full rounded-xl border border-emerald-900/20 bg-white py-2.5 pr-4 pl-11 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="min-h-12 w-full rounded-xl border border-brand-900/20 bg-white py-2.5 pr-4 pl-11 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
         </div>
         <button
           type="button"
           onClick={() => setShowInactive((v) => !v)}
-          className="min-h-12 rounded-xl border border-emerald-900/20 bg-white px-4 text-sm font-semibold text-emerald-950 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          className="min-h-12 rounded-xl border border-brand-900/20 bg-white px-4 text-sm font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
         >
           {showInactive ? 'Hide inactive' : 'Show inactive'}
         </button>
@@ -182,15 +182,15 @@ export function SuppliersPage() {
               key={s.id}
               className={`rounded-2xl border bg-white p-4 shadow-xs dark:bg-slate-900 ${
                 s.active
-                  ? 'border-emerald-900/15 dark:border-slate-800'
+                  ? 'border-brand-900/15 dark:border-slate-800'
                   : 'border-red-300 opacity-75 dark:border-red-900/50'
               }`}
             >
-              <h2 className="text-lg font-bold text-emerald-950 dark:text-white">
+              <h2 className="text-lg font-bold text-brand-950 dark:text-white">
                 {s.name} {!s.active && <span className="text-sm text-red-600">(Inactive)</span>}
               </h2>
               {(s.phone || s.address) && (
-                <p className="mt-1 text-sm text-emerald-900/80 dark:text-slate-300">
+                <p className="mt-1 text-sm text-brand-900/80 dark:text-slate-300">
                   {[s.phone, s.address].filter(Boolean).join(' • ')}
                 </p>
               )}
@@ -198,7 +198,7 @@ export function SuppliersPage() {
                 <button
                   type="button"
                   onClick={() => openEdit(s)}
-                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl border border-emerald-900/20 bg-emerald-50 px-3 text-sm font-semibold text-emerald-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl border border-brand-900/20 bg-brand-50 px-3 text-sm font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
                   <Edit3 className="h-4 w-4" aria-hidden="true" />
                   <span>Edit</span>
@@ -206,7 +206,7 @@ export function SuppliersPage() {
                 <button
                   type="button"
                   onClick={() => void handleToggleActive(s)}
-                  className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-emerald-900/20 bg-white px-3 text-sm font-semibold text-emerald-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-brand-900/20 bg-white px-3 text-sm font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
                   <Power className="h-4 w-4" aria-hidden="true" />
                   <span>{s.active ? 'Deactivate' : 'Activate'}</span>
@@ -232,7 +232,7 @@ export function SuppliersPage() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <div>
@@ -242,7 +242,7 @@ export function SuppliersPage() {
                 inputMode="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <div>
@@ -251,7 +251,7 @@ export function SuppliersPage() {
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <button

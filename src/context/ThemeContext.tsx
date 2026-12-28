@@ -55,10 +55,17 @@ export function ThemeToggleButton() {
       type="button"
       onClick={toggleTheme}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl border border-emerald-900/20 bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-950 transition-transform active:scale-[0.99] dark:border-emerald-700/40 dark:bg-emerald-950 dark:text-emerald-100"
+      aria-pressed={isDark}
+      title={`Current appearance: ${isDark ? 'dark' : 'light'}. Switch to ${isDark ? 'light' : 'dark'} mode.`}
+      className="theme-toggle inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl border px-3 text-xs font-bold transition-all duration-200 hover:-translate-y-px active:translate-y-0 focus-visible:outline-offset-2"
     >
-      {isDark ? <Sun className="h-5 w-5 text-amber-400" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
-      <span className="hidden sm:inline">{isDark ? 'Light' : 'Dark'}</span>
+      <span className="theme-toggle-icon inline-flex h-6 w-6 items-center justify-center rounded-lg">
+        {isDark ? <Moon className="h-4 w-4" aria-hidden="true" /> : <Sun className="h-4 w-4" aria-hidden="true" />}
+      </span>
+      <span>{isDark ? 'Dark' : 'Light'}</span>
+      <span className="theme-toggle-track relative ml-0.5 inline-flex h-[18px] w-8 items-center rounded-full p-0.5" aria-hidden="true">
+        <span className={`theme-toggle-thumb h-3.5 w-3.5 rounded-full shadow-sm transition-transform duration-200 ${isDark ? 'translate-x-3.5' : 'translate-x-0'}`} />
+      </span>
     </button>
   )
 }

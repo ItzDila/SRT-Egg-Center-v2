@@ -94,7 +94,7 @@ export async function fetchDeliveriesList(limit = 50): Promise<DeliveryListRow[]
   const { data, error } = await getSupabaseClient()
     .from('deliveries')
     .select(
-      'id, delivery_number, customer_id, delivered_by, delivered_at, total, previous_balance, new_balance, status, void_reason, customer:customers(name), driver:profiles!deliveries_delivered_by_fkey(full_name)'
+      'id, delivery_number, customer_id, delivered_by, delivered_at, total, previous_balance, new_balance, status, void_reason, voided_at, customer:customers(name), driver:profiles!deliveries_delivered_by_fkey(full_name), voider:profiles!deliveries_voided_by_fkey(full_name)'
     )
     .order('delivered_at', { ascending: false })
     .limit(limit)
@@ -103,6 +103,7 @@ export async function fetchDeliveriesList(limit = 50): Promise<DeliveryListRow[]
   return (data ?? []).map((row) => {
     const cust = Array.isArray(row.customer) ? row.customer[0] : row.customer
     const drv = Array.isArray(row.driver) ? row.driver[0] : row.driver
+    const voider = Array.isArray(row.voider) ? row.voider[0] : row.voider
     return {
       id: String(row.id),
       delivery_number: String(row.delivery_number),
@@ -114,6 +115,8 @@ export async function fetchDeliveriesList(limit = 50): Promise<DeliveryListRow[]
       new_balance: Number(row.new_balance),
       status: row.status as 'completed' | 'voided',
       void_reason: row.void_reason ? String(row.void_reason) : null,
+      voided_at: row.voided_at ? String(row.voided_at) : null,
+      voided_by_name: voider?.full_name ? String(voider.full_name) : null,
       customer_name: cust?.name ?? 'Shop',
       driver_name: drv?.full_name ?? 'Staff',
     }

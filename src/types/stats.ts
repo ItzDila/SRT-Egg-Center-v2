@@ -48,6 +48,7 @@ export interface OwnerStats {
     id: string
     name: string
     balance: number
-    oldest_delivery_at: string | null
+    oldest_unpaid_at: string | null
+    days_overdue: number
   }>
 }

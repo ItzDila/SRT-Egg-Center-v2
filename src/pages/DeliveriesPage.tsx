@@ -3,14 +3,13 @@ import { ArrowLeft, Ban, CheckCircle2, Download, PlusCircle, Search, Share2 } fr
 import { Link } from 'react-router-dom'
 import { Modal } from '../components/Modal'
 import { NewDeliveryModal } from '../components/NewDeliveryModal'
-import { OfflineQueuePanel } from '../components/OfflineQueuePanel'
 import { EmptyState, ErrorState, LoadingState } from '../components/PageState'
 import { useAuth } from '../context/AuthContext'
 import { useFeedback } from '../context/FeedbackContext'
 import { fetchDeliveriesList, fetchDeliveryReceipt, voidDelivery } from '../lib/deliveries'
 import { downloadDeliveryPdf, shareDeliveryPdf } from '../lib/deliveryPdf'
 import type { DeliveryListRow } from '../types/deliveries'
-import { formatColomboDateTime, formatLkr } from '../types/masterData'
+import { colomboDateOf, formatColomboDateTime, formatLkr } from '../types/masterData'
 
 export function DeliveriesPage({ backTo }: { backTo?: string }) {
   const { profile } = useAuth()
@@ -24,6 +23,8 @@ export function DeliveriesPage({ backTo }: { backTo?: string }) {
 
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<'all' | 'completed' | 'voided'>('all')
+  const [fromDate, setFromDate] = useState('')
+  const [toDate, setToDate] = useState('')
   const [newOpen, setNewOpen] = useState(false)
   const [busyId, setBusyId] = useState<string | null>(null)
 
@@ -53,6 +54,11 @@ export function DeliveriesPage({ backTo }: { backTo?: string }) {
     const q = search.trim().toLowerCase()
     return rows.filter((r) => {
       if (statusFilter !== 'all' && r.status !== statusFilter) return false
+      if (isOwner) {
+        const day = colomboDateOf(r.delivered_at)
+        if (fromDate && day < fromDate) return false
+        if (toDate && day > toDate) return false
+      }
       if (!q) return true
       return (
         r.delivery_number.toLowerCase().includes(q) ||
@@ -60,7 +66,9 @@ export function DeliveriesPage({ backTo }: { backTo?: string }) {
         r.driver_name.toLowerCase().includes(q)
       )
     })
-  }, [rows, search, statusFilter])
+  }, [rows, search, statusFilter, isOwner, fromDate, toDate])
+
+  const hasFilters = Boolean(search.trim() || statusFilter !== 'all' || fromDate || toDate)
 
   async function handleDownload(id: string) {
     setBusyId(id)
@@ -121,22 +129,22 @@ export function DeliveriesPage({ backTo }: { backTo?: string }) {
 
   return (
     <section className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-4 border-amber-400 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-4 border-brand-400 pb-3">
         <div className="flex items-center gap-3">
           {backTo && (
             <Link
               to={backTo}
               aria-label="Go back"
-              className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-emerald-900/20 bg-white text-emerald-950 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-brand-900/20 bg-white text-brand-950 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
             >
               <ArrowLeft className="h-5 w-5" aria-hidden="true" />
             </Link>
           )}
           <div>
-            <h1 className="text-2xl font-bold text-emerald-950 dark:text-white">
+            <h1 className="text-2xl font-bold text-brand-950 dark:text-white">
               {isOwner ? 'Deliveries' : 'My deliveries'}
             </h1>
-            <p className="text-sm text-emerald-900/80 dark:text-slate-300">
+            <p className="text-sm text-brand-900/80 dark:text-slate-300">
               {isOwner ? 'All deliveries across staff' : 'Deliveries you recorded'}
             </p>
           </div>
@@ -152,31 +160,29 @@ export function DeliveriesPage({ backTo }: { backTo?: string }) {
       </div>
 
       {notice && (
-        <div role="status" className="flex items-center gap-2 rounded-xl border border-emerald-400 bg-emerald-100 p-3 text-base font-semibold text-emerald-950 dark:border-emerald-700 dark:bg-emerald-950 dark:text-emerald-100">
+        <div role="status" className="flex items-center gap-2 rounded-xl border border-brand-400 bg-brand-100 p-3 text-base font-semibold text-brand-950 dark:border-brand-700 dark:bg-brand-950 dark:text-brand-100">
           <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
           <span>{notice}</span>
         </div>
       )}
 
-      <OfflineQueuePanel onSynced={() => void load()} />
-
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-3.5 left-3.5 h-5 w-5 text-emerald-900/50 dark:text-slate-400" aria-hidden="true" />
+          <Search className="pointer-events-none absolute top-3.5 left-3.5 h-5 w-5 text-brand-900/50 dark:text-slate-400" aria-hidden="true" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search number, shop, or driver"
             aria-label="Search deliveries"
-            className="min-h-12 w-full rounded-xl border border-emerald-900/20 bg-white py-2.5 pr-4 pl-11 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="min-h-12 w-full rounded-xl border border-brand-900/20 bg-white py-2.5 pr-4 pl-11 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
         </div>
         <select
           aria-label="Filter status"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as 'all' | 'completed' | 'voided')}
-          className="min-h-12 rounded-xl border border-emerald-900/20 bg-white px-3 text-base font-semibold dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+          className="min-h-12 rounded-xl border border-brand-900/20 bg-white px-3 text-base font-semibold dark:border-slate-700 dark:bg-slate-900 dark:text-white"
         >
           <option value="all">All</option>
           <option value="completed">Completed</option>
@@ -184,16 +190,49 @@ export function DeliveriesPage({ backTo }: { backTo?: string }) {
         </select>
       </div>
 
+      {isOwner && (
+        <div className="grid grid-cols-2 gap-2">
+          <label className="block">
+            <span className="mb-1 block text-xs font-semibold uppercase text-brand-900/70 dark:text-slate-400">
+              From date
+            </span>
+            <input
+              type="date"
+              aria-label="From date"
+              value={fromDate}
+              onChange={(e) => setFromDate(e.target.value)}
+              className="min-h-12 w-full rounded-xl border border-brand-900/20 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-xs font-semibold uppercase text-brand-900/70 dark:text-slate-400">
+              To date
+            </span>
+            <input
+              type="date"
+              aria-label="To date"
+              value={toDate}
+              onChange={(e) => setToDate(e.target.value)}
+              className="min-h-12 w-full rounded-xl border border-brand-900/20 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            />
+          </label>
+        </div>
+      )}
+
       {loading ? (
         <LoadingState message="Loading deliveries..." />
       ) : error ? (
         <ErrorState message={error} onRetry={() => void load()} />
       ) : filtered.length === 0 ? (
         <EmptyState
-          title="No deliveries yet"
-          description="Tap New delivery to record a delivery to a shop."
-          actionLabel="New delivery"
-          onAction={() => setNewOpen(true)}
+          title={hasFilters ? 'No deliveries match these filters' : 'No deliveries yet'}
+          description={
+            hasFilters
+              ? 'Clear or change the search, status, or date filters to see more deliveries.'
+              : 'Tap New delivery to record a delivery to a shop.'
+          }
+          actionLabel={hasFilters ? undefined : 'New delivery'}
+          onAction={hasFilters ? undefined : () => setNewOpen(true)}
         />
       ) : (
         <div className="space-y-3">
@@ -203,34 +242,36 @@ export function DeliveriesPage({ backTo }: { backTo?: string }) {
               className={`rounded-2xl border bg-white p-4 shadow-xs dark:bg-slate-900 ${
                 d.status === 'voided'
                   ? 'border-red-300 opacity-75 dark:border-red-900/50'
-                  : 'border-emerald-900/15 dark:border-slate-800'
+                  : 'border-brand-900/15 dark:border-slate-800'
               }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className={d.status === 'voided' ? 'line-through' : ''}>
-                  <p className="text-xs font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+                  <p className="text-xs font-bold uppercase tracking-wide text-brand-700 dark:text-brand-400">
                     {d.delivery_number}
                   </p>
-                  <h2 className="text-lg font-bold text-emerald-950 dark:text-white">
+                  <h2 className="text-lg font-bold text-brand-950 dark:text-white">
                     {d.customer_name}
                   </h2>
-                  <p className="text-sm text-emerald-900/80 dark:text-slate-300">
+                  <p className="text-sm text-brand-900/80 dark:text-slate-300">
                     {formatColomboDateTime(d.delivered_at)} • {d.driver_name}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-lg font-extrabold text-emerald-800 dark:text-emerald-400">
+                  <p className="text-lg font-extrabold text-brand-800 dark:text-brand-400">
                     {formatLkr(d.total)}
                   </p>
-                  <p className="text-xs text-emerald-900/75 dark:text-slate-400">
+                  <p className="text-xs text-brand-900/75 dark:text-slate-400">
                     Bal: {formatLkr(d.new_balance)}
                   </p>
                 </div>
               </div>
 
-              {d.status === 'voided' && d.void_reason && (
+              {d.status === 'voided' && (
                 <p className="mt-2 text-sm font-semibold text-red-700 dark:text-red-400">
-                  Voided: {d.void_reason}
+                  Voided: {d.void_reason ?? 'No reason recorded'}
+                  {d.voided_by_name ? ` • by ${d.voided_by_name}` : ''}
+                  {d.voided_at ? ` • ${formatColomboDateTime(d.voided_at)}` : ''}
                 </p>
               )}
 
@@ -239,7 +280,7 @@ export function DeliveriesPage({ backTo }: { backTo?: string }) {
                   type="button"
                   disabled={busyId === d.id}
                   onClick={() => void handleDownload(d.id)}
-                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl border border-emerald-900/20 bg-emerald-50 px-3 text-sm font-semibold text-emerald-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl border border-brand-900/20 bg-brand-50 px-3 text-sm font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   <span>PDF</span>
@@ -248,7 +289,7 @@ export function DeliveriesPage({ backTo }: { backTo?: string }) {
                   type="button"
                   disabled={busyId === d.id}
                   onClick={() => void handleShare(d.id)}
-                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl border border-emerald-900/20 bg-white px-3 text-sm font-semibold text-emerald-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl border border-brand-900/20 bg-white px-3 text-sm font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
                   <Share2 className="h-4 w-4" aria-hidden="true" />
                   <span>Share</span>
@@ -288,7 +329,7 @@ export function DeliveriesPage({ backTo }: { backTo?: string }) {
                 {voidError}
               </p>
             )}
-            <p className="text-sm text-emerald-900/80 dark:text-slate-300">
+            <p className="text-sm text-brand-900/80 dark:text-slate-300">
               Voiding returns all items to stock and removes this delivery from the shop balance.
             </p>
             <div>
@@ -299,7 +340,7 @@ export function DeliveriesPage({ backTo }: { backTo?: string }) {
                 value={voidReason}
                 onChange={(e) => setVoidReason(e.target.value)}
                 placeholder="Shop closed or wrong entry"
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <button

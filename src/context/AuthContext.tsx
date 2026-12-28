@@ -45,12 +45,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const clearError = useCallback(() => setError(null), [])
 
-  const loadProfileForSession = useCallback(async (nextSession: Session | null) => {
+  const loadProfileForSession = useCallback(async (nextSession: Session | null): Promise<boolean> => {
     if (!nextSession) {
       setSession(null)
       setProfile(null)
       setStatus('unauthenticated')
-      return
+      return false
     }
 
     const supabase = getSupabaseClient()
@@ -65,7 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(null)
       setProfile(null)
       setStatus('unauthenticated')
-      return
+      return false
     }
 
     if (!data) {
@@ -74,21 +74,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(null)
       setProfile(null)
       setStatus('unauthenticated')
-      return
+      return false
     }
 
     if (!data.active) {
       await supabase.auth.signOut()
-      setError('Your account is inactive. Please contact the owner.')
+      setError('Account disabled. Contact the owner.')
       setSession(null)
       setProfile(null)
       setStatus('unauthenticated')
-      return
+      return false
     }
 
     setSession(nextSession)
     setProfile(data as Profile)
     setStatus('authenticated')
+    return true
   }, [])
 
   useEffect(() => {
@@ -149,11 +150,61 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { ok: false, error: msg }
       }
 
-      await loadProfileForSession(data.session)
-      return { ok: true }
+      const active = await loadProfileForSession(data.session)
+      return active ? { ok: true } : { ok: false }
     },
     [loadProfileForSession]
   )
+
+  // Database rules cut a deactivated account off immediately. This also signs out an
+  // already-open tab: re-check when the app regains focus, the tab becomes visible,
+  // and once a minute while it stays open. Transient network errors are ignored here.
+  const sessionUserId = session?.user.id ?? null
+  useEffect(() => {
+    if (!isSupabaseConfigured || status !== 'authenticated' || !sessionUserId) return
+
+    const supabase = getSupabaseClient()
+    let cancelled = false
+    const isCancelled = () => cancelled
+
+    async function checkProfileStillActive() {
+      const { data, error: checkError } = await supabase
+        .from('profiles')
+        .select('active')
+        .eq('id', sessionUserId)
+        .maybeSingle()
+      if (isCancelled() || checkError) return
+      if (data && data.active) return
+
+      // Set the message first: signOut() fires onAuthStateChange, which resets the
+      // session/status (and cleans up this effect) before signOut() resolves.
+      setError(
+        data
+          ? 'Account disabled. Contact the owner.'
+          : 'Your account is not set up yet. Please contact the owner.'
+      )
+      await supabase.auth.signOut()
+      if (isCancelled()) return
+      setSession(null)
+      setProfile(null)
+      setStatus('unauthenticated')
+    }
+
+    const timer = window.setInterval(() => void checkProfileStillActive(), 60_000)
+    const onFocus = () => void checkProfileStillActive()
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') void checkProfileStillActive()
+    }
+
+    window.addEventListener('focus', onFocus)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      cancelled = true
+      window.clearInterval(timer)
+      window.removeEventListener('focus', onFocus)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [status, sessionUserId])
 
   const signOut = useCallback(async () => {
     setError(null)

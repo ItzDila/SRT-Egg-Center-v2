@@ -130,9 +130,9 @@ export function CollectPaymentModal({
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 14, scale: 0.98 }}
         transition={{ duration: 0.16 }}
-        className="flex h-full w-full flex-col bg-emerald-50 text-emerald-950 sm:h-auto sm:max-h-[92vh] sm:max-w-lg sm:rounded-2xl sm:border sm:border-emerald-900/15 sm:shadow-xl dark:bg-slate-950 dark:text-slate-100 sm:dark:border-slate-800"
+        className="flex h-full w-full flex-col bg-brand-50 text-brand-950 sm:h-auto sm:max-h-[92vh] sm:max-w-lg sm:rounded-2xl sm:border sm:border-brand-900/15 sm:shadow-xl dark:bg-slate-950 dark:text-slate-100 sm:dark:border-slate-800"
       >
-        <div className="flex items-center justify-between gap-2 border-b border-emerald-900/15 bg-white px-4 py-3 sm:rounded-t-2xl dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center justify-between gap-2 border-b border-brand-900/15 bg-white px-4 py-3 sm:rounded-t-2xl dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2">
             {step === 'review' && (
               <button
@@ -140,7 +140,7 @@ export function CollectPaymentModal({
                 disabled={saving}
                 onClick={() => setStep('entry')}
                 aria-label="Back"
-                className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-emerald-900/20 bg-emerald-50 dark:border-slate-700 dark:bg-slate-800"
+                className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-brand-900/20 bg-brand-50 dark:border-slate-700 dark:bg-slate-800"
               >
                 <ArrowLeft className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -156,7 +156,7 @@ export function CollectPaymentModal({
             disabled={saving}
             onClick={() => void handleRequestClose()}
             aria-label="Close"
-            className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-emerald-900/20 bg-emerald-50 dark:border-slate-700 dark:bg-slate-800"
+            className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-brand-900/20 bg-brand-50 dark:border-slate-700 dark:bg-slate-800"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -171,10 +171,10 @@ export function CollectPaymentModal({
 
           {step === 'entry' && (
             <>
-              <div className="rounded-2xl border border-emerald-900/15 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+              <div className="rounded-2xl border border-brand-900/15 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                 <p className="text-lg font-bold">{customer.name}</p>
-                <p className="mt-1 text-base text-emerald-900/80 dark:text-slate-300">
-                  Balance due: <strong className="text-emerald-800 dark:text-emerald-400">{formatLkr(customer.balance)}</strong>
+                <p className="mt-1 text-base text-brand-900/80 dark:text-slate-300">
+                  Balance due: <strong className="text-brand-800 dark:text-brand-400">{formatLkr(customer.balance)}</strong>
                 </p>
               </div>
 
@@ -189,7 +189,7 @@ export function CollectPaymentModal({
                       setError(null)
                       setAmount(String(customer.balance))
                     }}
-                    className="min-h-10 rounded-lg bg-amber-400 px-3 text-sm font-bold text-emerald-950"
+                    className="min-h-10 rounded-lg bg-emerald-800 px-3 text-sm font-bold text-white"
                   >
                     Full amount
                   </button>
@@ -205,7 +205,7 @@ export function CollectPaymentModal({
                     setError(null)
                     setAmount(e.target.value)
                   }}
-                  className="min-h-14 w-full rounded-xl border border-emerald-900/25 bg-white px-4 text-xl font-bold dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  className="min-h-14 w-full rounded-xl border border-brand-900/25 bg-white px-4 text-xl font-bold dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                 />
               </div>
 
@@ -222,8 +222,8 @@ export function CollectPaymentModal({
                       }}
                       className={`min-h-12 rounded-xl border text-base font-bold capitalize ${
                         method === m
-                          ? 'border-emerald-800 bg-emerald-800 text-white'
-                          : 'border-emerald-900/20 bg-white text-emerald-950 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100'
+                          ? 'border-brand-800 bg-brand-800 text-white'
+                          : 'border-brand-900/20 bg-white text-brand-950 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100'
                       }`}
                     >
                       {m}
@@ -242,7 +242,7 @@ export function CollectPaymentModal({
                       value={reference}
                       onChange={(e) => setReference(e.target.value)}
                       placeholder="e.g. 458210"
-                      className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                      className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                     />
                   </div>
                   <div>
@@ -252,7 +252,7 @@ export function CollectPaymentModal({
                       required
                       value={chequeDate}
                       onChange={(e) => setChequeDate(e.target.value)}
-                      className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                      className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                     />
                   </div>
                 </div>
@@ -266,7 +266,7 @@ export function CollectPaymentModal({
                     value={reference}
                     onChange={(e) => setReference(e.target.value)}
                     placeholder="Transfer ref"
-                    className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                    className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                   />
                 </div>
               )}
@@ -278,31 +278,31 @@ export function CollectPaymentModal({
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="Optional note"
-                  className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                 />
               </div>
             </>
           )}
 
           {step === 'review' && (
-            <div className="space-y-3 rounded-2xl border border-emerald-900/15 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <div className="space-y-3 rounded-2xl border border-brand-900/15 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <p className="text-lg font-bold">{customer.name}</p>
-              <div className="space-y-2 border-t border-emerald-900/10 pt-3 text-base dark:border-slate-800">
+              <div className="space-y-2 border-t border-brand-900/10 pt-3 text-base dark:border-slate-800">
                 <div className="flex justify-between">
                   <span>Previous Balance</span>
                   <strong>{formatLkr(customer.balance)}</strong>
                 </div>
-                <div className="flex justify-between text-emerald-800 dark:text-emerald-400">
+                <div className="flex justify-between text-brand-800 dark:text-brand-400">
                   <span>Amount Paid ({method})</span>
                   <strong>{formatLkr(numericAmount)}</strong>
                 </div>
                 {method === 'cheque' && (
-                  <div className="flex justify-between text-sm text-emerald-900/80 dark:text-slate-300">
+                  <div className="flex justify-between text-sm text-brand-900/80 dark:text-slate-300">
                     <span>Cheque</span>
                     <span>{reference} ({chequeDate})</span>
                   </div>
                 )}
-                <div className="flex justify-between border-t border-emerald-900/10 pt-2 text-lg font-extrabold dark:border-slate-800">
+                <div className="flex justify-between border-t border-brand-900/10 pt-2 text-lg font-extrabold dark:border-slate-800">
                   <span>Remaining Balance</span>
                   <span>{formatLkr(Math.max(0, customer.balance - numericAmount))}</span>
                 </div>
@@ -312,13 +312,13 @@ export function CollectPaymentModal({
 
           {step === 'success' && receipt && (
             <div className="space-y-4">
-              <div className="flex flex-col items-center gap-2 rounded-2xl border border-emerald-400 bg-white p-6 text-center dark:border-emerald-700 dark:bg-slate-900">
-                <CheckCircle2 className="h-12 w-12 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+              <div className="flex flex-col items-center gap-2 rounded-2xl border border-brand-400 bg-white p-6 text-center dark:border-brand-700 dark:bg-slate-900">
+                <CheckCircle2 className="h-12 w-12 text-brand-700 dark:text-brand-400" aria-hidden="true" />
                 <h3 className="text-xl font-bold">{receipt.receipt_number}</h3>
-                <p className="text-base text-emerald-900/80 dark:text-slate-300">
+                <p className="text-base text-brand-900/80 dark:text-slate-300">
                   {receipt.customer_name} • Paid <strong>{formatLkr(receipt.amount)}</strong>
                 </p>
-                <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-400">
+                <p className="text-sm font-semibold text-brand-800 dark:text-brand-400">
                   Remaining balance: {formatLkr(receipt.new_balance)}
                 </p>
               </div>
@@ -341,7 +341,7 @@ export function CollectPaymentModal({
                 <button
                   type="button"
                   onClick={() => void handleShare()}
-                  className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl border border-emerald-900/20 bg-white px-5 text-lg font-bold text-emerald-950 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl border border-brand-900/20 bg-white px-5 text-lg font-bold text-brand-950 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                 >
                   <Share2 className="h-5 w-5" aria-hidden="true" />
                   <span>Share</span>
@@ -352,7 +352,7 @@ export function CollectPaymentModal({
         </div>
 
         {step === 'entry' && (
-          <div className="border-t border-emerald-900/15 bg-white p-4 sm:rounded-b-2xl dark:border-slate-800 dark:bg-slate-900">
+          <div className="border-t border-brand-900/15 bg-white p-4 sm:rounded-b-2xl dark:border-slate-800 dark:bg-slate-900">
             <button
               type="button"
               onClick={goToReview}
@@ -364,7 +364,7 @@ export function CollectPaymentModal({
         )}
 
         {step === 'review' && (
-          <div className="border-t border-emerald-900/15 bg-white p-4 sm:rounded-b-2xl dark:border-slate-800 dark:bg-slate-900">
+          <div className="border-t border-brand-900/15 bg-white p-4 sm:rounded-b-2xl dark:border-slate-800 dark:bg-slate-900">
             <button
               type="button"
               disabled={saving}

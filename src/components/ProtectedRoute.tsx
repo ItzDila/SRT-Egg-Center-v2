@@ -8,7 +8,7 @@ export function ProtectedRoute({ allowedRoles }: { allowedRoles: UserRole[] }) {
 
   if (status === 'loading') {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-emerald-50 p-4">
+      <div className="flex min-h-screen items-center justify-center bg-brand-50 p-4">
         <div className="w-full max-w-sm">
           <LoadingState message="Checking your account..." />
         </div>
@@ -32,7 +32,7 @@ export function PublicOnlyRoute() {
 
   if (status === 'loading') {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-emerald-50 p-4">
+      <div className="flex min-h-screen items-center justify-center bg-brand-50 p-4">
         <div className="w-full max-w-sm">
           <LoadingState message="Opening SRT Egg Center..." />
         </div>

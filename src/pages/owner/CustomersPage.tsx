@@ -201,10 +201,10 @@ export function CustomersPage() {
 
   return (
     <section className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-4 border-amber-400 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-4 border-brand-400 pb-3">
         <div>
-          <h1 className="text-2xl font-bold text-emerald-950 dark:text-white">Customers</h1>
-          <p className="text-sm text-emerald-900/80 dark:text-slate-300">Shops and restaurants</p>
+          <h1 className="text-2xl font-bold text-brand-950 dark:text-white">Customers</h1>
+          <p className="text-sm text-brand-900/80 dark:text-slate-300">Shops and restaurants</p>
         </div>
         <button
           type="button"
@@ -217,7 +217,7 @@ export function CustomersPage() {
       </div>
 
       {notice && (
-        <div role="status" className="flex items-center gap-2 rounded-xl border border-emerald-400 bg-emerald-100 p-3 text-base font-semibold text-emerald-950 dark:border-emerald-700 dark:bg-emerald-950 dark:text-emerald-100">
+        <div role="status" className="flex items-center gap-2 rounded-xl border border-brand-400 bg-brand-100 p-3 text-base font-semibold text-brand-950 dark:border-brand-700 dark:bg-brand-950 dark:text-brand-100">
           <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
           <span>{notice}</span>
         </div>
@@ -225,20 +225,20 @@ export function CustomersPage() {
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-3.5 left-3.5 h-5 w-5 text-emerald-900/50 dark:text-slate-400" aria-hidden="true" />
+          <Search className="pointer-events-none absolute top-3.5 left-3.5 h-5 w-5 text-brand-900/50 dark:text-slate-400" aria-hidden="true" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search name, phone, address"
             aria-label="Search customers"
-            className="min-h-12 w-full rounded-xl border border-emerald-900/20 bg-white py-2.5 pr-4 pl-11 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="min-h-12 w-full rounded-xl border border-brand-900/20 bg-white py-2.5 pr-4 pl-11 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
         </div>
         <button
           type="button"
           onClick={() => setShowInactive((v) => !v)}
-          className="min-h-12 rounded-xl border border-emerald-900/20 bg-white px-4 text-sm font-semibold text-emerald-950 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          className="min-h-12 rounded-xl border border-brand-900/20 bg-white px-4 text-sm font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
         >
           {showInactive ? 'Hide inactive' : 'Show inactive'}
         </button>
@@ -262,24 +262,24 @@ export function CustomersPage() {
               key={c.id}
               className={`rounded-2xl border bg-white p-4 shadow-xs dark:bg-slate-900 ${
                 c.active
-                  ? 'border-emerald-900/15 dark:border-slate-800'
+                  ? 'border-brand-900/15 dark:border-slate-800'
                   : 'border-red-300 opacity-75 dark:border-red-900/50'
               }`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h2 className="text-lg font-bold text-emerald-950 dark:text-white">{c.name}</h2>
-                  <p className="text-sm font-semibold capitalize text-emerald-700 dark:text-emerald-400">
+                  <h2 className="text-lg font-bold text-brand-950 dark:text-white">{c.name}</h2>
+                  <p className="text-sm font-semibold capitalize text-brand-700 dark:text-brand-400">
                     {c.type} {!c.active && '• Inactive'}
                   </p>
                 </div>
-                <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-sm font-bold text-emerald-900 dark:bg-slate-800 dark:text-emerald-300">
+                <span className="rounded-lg bg-brand-50 px-2.5 py-1 text-sm font-bold text-brand-900 dark:bg-slate-800 dark:text-brand-300">
                   Opening: {formatLkr(c.opening_balance)}
                 </span>
               </div>
 
               {(c.phone || c.address) && (
-                <p className="mt-2 text-sm text-emerald-900/80 dark:text-slate-300">
+                <p className="mt-2 text-sm text-brand-900/80 dark:text-slate-300">
                   {[c.phone, c.address].filter(Boolean).join(' • ')}
                 </p>
               )}
@@ -288,7 +288,7 @@ export function CustomersPage() {
                 <button
                   type="button"
                   onClick={() => openEdit(c)}
-                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl border border-emerald-900/20 bg-emerald-50 px-3 text-sm font-semibold text-emerald-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl border border-brand-900/20 bg-brand-50 px-3 text-sm font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
                   <Edit3 className="h-4 w-4" aria-hidden="true" />
                   <span>Edit</span>
@@ -296,14 +296,14 @@ export function CustomersPage() {
                 <button
                   type="button"
                   onClick={() => void openPrices(c)}
-                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl border border-emerald-900/20 bg-emerald-50 px-3 text-sm font-semibold text-emerald-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl border border-brand-900/20 bg-brand-50 px-3 text-sm font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
                   <Tag className="h-4 w-4" aria-hidden="true" />
                   <span>Prices</span>
                 </button>
                 <Link
                   to={`/owner/customers/${c.id}`}
-                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl border border-emerald-900/20 bg-white px-3 text-sm font-semibold text-emerald-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl border border-brand-900/20 bg-white px-3 text-sm font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
                   <FileText className="h-4 w-4" aria-hidden="true" />
                   <span>Statement</span>
@@ -311,7 +311,7 @@ export function CustomersPage() {
                 <button
                   type="button"
                   onClick={() => void handleToggleActive(c)}
-                  className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-emerald-900/20 bg-white px-3 text-sm font-semibold text-emerald-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-brand-900/20 bg-white px-3 text-sm font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
                   <Power className="h-4 w-4" aria-hidden="true" />
                   <span>{c.active ? 'Deactivate' : 'Activate'}</span>
@@ -337,7 +337,7 @@ export function CustomersPage() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <div>
@@ -345,7 +345,7 @@ export function CustomersPage() {
               <select
                 value={type}
                 onChange={(e) => setType(e.target.value as CustomerType)}
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               >
                 <option value="shop">Shop</option>
                 <option value="restaurant">Restaurant</option>
@@ -358,7 +358,7 @@ export function CustomersPage() {
                 inputMode="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <div>
@@ -367,7 +367,7 @@ export function CustomersPage() {
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <div>
@@ -378,7 +378,7 @@ export function CustomersPage() {
                 inputMode="decimal"
                 value={openingBalance}
                 onChange={(e) => setOpeningBalance(e.target.value)}
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <button
@@ -395,7 +395,7 @@ export function CustomersPage() {
       {priceCustomer && (
         <Modal title={`Custom prices: ${priceCustomer.name}`} onClose={() => setPriceCustomer(null)}>
           <form onSubmit={(e) => void handleSavePrices(e)} className="space-y-4">
-            <p className="text-sm text-emerald-900/80 dark:text-slate-300">
+            <p className="text-sm text-brand-900/80 dark:text-slate-300">
               Leave blank to use the default selling price.
             </p>
             {products.map((prod) => (
@@ -411,7 +411,7 @@ export function CustomersPage() {
                   placeholder={String(prod.sale_price)}
                   value={priceInputs[prod.id] ?? ''}
                   onChange={(e) => setPriceInputs({ ...priceInputs, [prod.id]: e.target.value })}
-                  className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 />
               </div>
             ))}

@@ -74,12 +74,13 @@ export async function fetchPaymentReceipt(paymentId: string): Promise<PaymentRec
 export async function fetchRecentPayments(limit = 30): Promise<PaymentListRow[]> {
   const { data, error } = await getSupabaseClient()
     .from('payments')
-    .select('id, receipt_number, customer_id, amount, method, reference, cheque_date, paid_at, status, void_reason, customer:customers(name)')
+    .select('id, receipt_number, customer_id, amount, method, reference, cheque_date, paid_at, status, void_reason, voided_at, customer:customers(name), voider:profiles!payments_voided_by_fkey(full_name)')
     .order('paid_at', { ascending: false })
     .limit(limit)
   if (error) throw new Error(error.message)
   return (data ?? []).map((row) => {
     const cust = Array.isArray(row.customer) ? row.customer[0] : row.customer
+    const voider = Array.isArray(row.voider) ? row.voider[0] : row.voider
     return {
       id: String(row.id),
       receipt_number: String(row.receipt_number),
@@ -92,6 +93,8 @@ export async function fetchRecentPayments(limit = 30): Promise<PaymentListRow[]>
       paid_at: String(row.paid_at),
       status: row.status as 'completed' | 'voided',
       void_reason: row.void_reason ? String(row.void_reason) : null,
+      voided_at: row.voided_at ? String(row.voided_at) : null,
+      voided_by_name: voider?.full_name ? String(voider.full_name) : null,
     }
   })
 }

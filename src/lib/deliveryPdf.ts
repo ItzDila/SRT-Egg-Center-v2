@@ -2,10 +2,7 @@ import { jsPDF } from 'jspdf'
 import type { DeliveryReceipt } from '../types/deliveries'
 import { formatColomboDateTime, formatLkr, formatQty } from '../types/masterData'
 
-export function buildDeliveryPdf(
-  receipt: DeliveryReceipt,
-  options?: { isPendingOffline?: boolean }
-): jsPDF {
+export function buildDeliveryPdf(receipt: DeliveryReceipt): jsPDF {
   // A5 portrait: 148mm x 210mm
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a5' })
   const margin = 12
@@ -21,7 +18,7 @@ export function buildDeliveryPdf(
   doc.text('Delivery Note', rightX, y, { align: 'right' })
   y += 6
 
-  doc.setDrawColor(23, 97, 63)
+  doc.setDrawColor(138, 44, 23)
   doc.setLineWidth(0.6)
   doc.line(margin, y, rightX, y)
   y += 6
@@ -34,13 +31,7 @@ export function buildDeliveryPdf(
   y += 5
 
   doc.text(`Delivered by: ${receipt.delivered_by_name}`, margin, y)
-  if (options?.isPendingOffline) {
-    doc.setFont('helvetica', 'bold')
-    doc.setTextColor(180, 83, 9)
-    doc.text('PENDING (OFFLINE)', rightX, y, { align: 'right' })
-    doc.setTextColor(0, 0, 0)
-    doc.setFont('helvetica', 'normal')
-  } else if (receipt.status === 'voided') {
+  if (receipt.status === 'voided') {
     doc.setFont('helvetica', 'bold')
     doc.text('VOIDED', rightX, y, { align: 'right' })
     doc.setFont('helvetica', 'normal')
@@ -64,7 +55,7 @@ export function buildDeliveryPdf(
   y += 3
 
   // Table header
-  doc.setFillColor(240, 246, 243)
+  doc.setFillColor(255, 243, 237)
   doc.rect(margin, y, pageWidth - margin * 2, 7, 'F')
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(9)
@@ -124,19 +115,13 @@ export function buildDeliveryPdf(
   return doc
 }
 
-export function downloadDeliveryPdf(
-  receipt: DeliveryReceipt,
-  options?: { isPendingOffline?: boolean }
-): void {
-  const doc = buildDeliveryPdf(receipt, options)
+export function downloadDeliveryPdf(receipt: DeliveryReceipt): void {
+  const doc = buildDeliveryPdf(receipt)
   doc.save(`${receipt.delivery_number}.pdf`)
 }
 
-export async function shareDeliveryPdf(
-  receipt: DeliveryReceipt,
-  options?: { isPendingOffline?: boolean }
-): Promise<'shared' | 'downloaded'> {
-  const doc = buildDeliveryPdf(receipt, options)
+export async function shareDeliveryPdf(receipt: DeliveryReceipt): Promise<'shared' | 'downloaded'> {
+  const doc = buildDeliveryPdf(receipt)
   const blob = doc.output('blob')
   const file = new File([blob], `${receipt.delivery_number}.pdf`, { type: 'application/pdf' })
 

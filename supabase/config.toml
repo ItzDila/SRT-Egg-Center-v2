@@ -1,0 +1,10 @@
+# Minimal Supabase CLI config for SRT Egg Center.
+# The admin-users function verifies the caller's session itself (auth.getUser) and checks
+# that the caller is an active owner, so the gateway JWT check is turned off for it.
+# The service_role / secret key is provided to the function by Supabase at runtime and is
+# never present in the browser bundle or in this repository.
+
+project_id = "egg-app"
+
+[functions.admin-users]
+verify_jwt = false

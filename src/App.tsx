@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { ProtectedRoute, PublicOnlyRoute } from './components/ProtectedRoute'
 import { AuthProvider, homePathForRole, useAuth } from './context/AuthContext'
@@ -6,16 +5,17 @@ import { FeedbackProvider } from './context/FeedbackContext'
 import { ThemeProvider } from './context/ThemeContext'
 import { DeliveryLayout } from './layouts/DeliveryLayout'
 import { OwnerLayout } from './layouts/OwnerLayout'
-import { syncQueuedDeliveries } from './lib/offlineSync'
 import { DeliveriesPage } from './pages/DeliveriesPage'
+import { DeliveryHomePage } from './pages/DeliveryHomePage'
 import { LoginPage } from './pages/LoginPage'
-import { DeliveryHomePage, OwnerMorePage } from './pages/PlaceholderPage'
 import { CollectPage } from './pages/owner/CollectPage'
 import { CustomerStatementPage } from './pages/owner/CustomerStatementPage'
 import { CustomersPage } from './pages/owner/CustomersPage'
+import { OwnerMorePage } from './pages/owner/OwnerMorePage'
 import { StatsPage } from './pages/owner/StatsPage'
 import { StockPage } from './pages/owner/StockPage'
 import { SuppliersPage } from './pages/owner/SuppliersPage'
+import { UsersPage } from './pages/owner/UsersPage'
 
 function RootRedirect() {
   const { status, profile } = useAuth()
@@ -43,6 +43,7 @@ export function AppRoutes() {
           <Route path="suppliers" element={<SuppliersPage />} />
           <Route path="customers" element={<CustomersPage />} />
           <Route path="customers/:customerId" element={<CustomerStatementPage />} />
+          <Route path="users" element={<UsersPage />} />
         </Route>
       </Route>
 
@@ -60,13 +61,6 @@ export function AppRoutes() {
 }
 
 export default function App() {
-  useEffect(() => {
-    void syncQueuedDeliveries()
-    const onOnline = () => void syncQueuedDeliveries()
-    window.addEventListener('online', onOnline)
-    return () => window.removeEventListener('online', onOnline)
-  }, [])
-
   return (
     <ThemeProvider>
       <FeedbackProvider>

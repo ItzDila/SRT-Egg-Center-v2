@@ -312,10 +312,10 @@ export function StockPage() {
 
   return (
     <section className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-4 border-amber-400 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-4 border-brand-400 pb-3">
         <div>
-          <h1 className="text-2xl font-bold text-emerald-950 dark:text-white">Stock</h1>
-          <p className="text-sm text-emerald-900/80 dark:text-slate-300">
+          <h1 className="text-2xl font-bold text-brand-950 dark:text-white">Stock</h1>
+          <p className="text-sm text-brand-900/80 dark:text-slate-300">
             Live quantities, average cost, purchases, and adjustments
           </p>
         </div>
@@ -330,7 +330,7 @@ export function StockPage() {
       </div>
 
       {notice && (
-        <div role="status" className="flex items-center gap-2 rounded-xl border border-emerald-400 bg-emerald-100 p-3 text-base font-semibold text-emerald-950 dark:border-emerald-700 dark:bg-emerald-950 dark:text-emerald-100">
+        <div role="status" className="flex items-center gap-2 rounded-xl border border-brand-400 bg-brand-100 p-3 text-base font-semibold text-brand-950 dark:border-brand-700 dark:bg-brand-950 dark:text-brand-100">
           <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
           <span>{notice}</span>
         </div>
@@ -353,12 +353,12 @@ export function StockPage() {
                   className={`flex flex-col justify-between rounded-2xl border bg-white p-4 shadow-xs dark:bg-slate-900 ${
                     isLow
                       ? 'border-amber-500 ring-1 ring-amber-400/50'
-                      : 'border-emerald-900/15 dark:border-slate-800'
+                      : 'border-brand-900/15 dark:border-slate-800'
                   }`}
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <h2 className="text-lg font-bold text-emerald-950 dark:text-white">{p.name}</h2>
+                      <h2 className="text-lg font-bold text-brand-950 dark:text-white">{p.name}</h2>
                       {isLow && (
                         <span className="inline-flex items-center gap-1 rounded-lg bg-amber-100 px-2 py-1 text-xs font-bold text-amber-900 dark:bg-amber-950 dark:text-amber-300">
                           <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
@@ -366,10 +366,10 @@ export function StockPage() {
                         </span>
                       )}
                     </div>
-                    <p className="mt-2 text-2xl font-extrabold text-emerald-800 dark:text-emerald-400">
+                    <p className="mt-2 text-2xl font-extrabold text-brand-800 dark:text-brand-400">
                       {formatQty(p.current_qty, p.unit)}
                     </p>
-                    <div className="mt-2 space-y-0.5 text-sm text-emerald-900/80 dark:text-slate-300">
+                    <div className="mt-2 space-y-0.5 text-sm text-brand-900/80 dark:text-slate-300">
                       <p>Sale price: <strong>{formatLkr(p.sale_price)}</strong></p>
                       <p>Avg cost: <strong>{formatLkr(p.average_cost)}</strong></p>
                       <p>Low alert at: {formatQty(p.low_stock_level, p.unit)}</p>
@@ -380,7 +380,7 @@ export function StockPage() {
                     <button
                       type="button"
                       onClick={() => openAdjustModal(p)}
-                      className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl border border-emerald-900/20 bg-emerald-50 px-3 text-sm font-semibold text-emerald-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl border border-brand-900/20 bg-brand-50 px-3 text-sm font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     >
                       <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
                       <span>Adjust</span>
@@ -393,7 +393,7 @@ export function StockPage() {
                         setEditLowLevel(String(p.low_stock_level))
                         setFormError(null)
                       }}
-                      className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-emerald-900/20 bg-white px-3 text-sm font-semibold text-emerald-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-brand-900/20 bg-white px-3 text-sm font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     >
                       <Edit3 className="h-4 w-4" aria-hidden="true" />
                       <span>Price</span>
@@ -407,7 +407,7 @@ export function StockPage() {
                           setOpeningCost('')
                           setFormError(null)
                         }}
-                        className="inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-xl bg-amber-400 px-3 text-sm font-bold text-emerald-950"
+                        className="inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-800 px-3 text-sm font-bold text-white"
                       >
                         <PackagePlus className="h-4 w-4" aria-hidden="true" />
                         <span>Set opening stock</span>
@@ -426,8 +426,8 @@ export function StockPage() {
                 onClick={() => setTab('purchases')}
                 className={`min-h-12 flex-1 rounded-xl px-4 text-base font-bold ${
                   tab === 'purchases'
-                    ? 'bg-emerald-800 text-white'
-                    : 'border border-emerald-900/20 bg-white text-emerald-950 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100'
+                    ? 'bg-brand-800 text-white'
+                    : 'border border-brand-900/20 bg-white text-brand-950 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100'
                 }`}
               >
                 Recent purchases ({purchases.length})
@@ -437,8 +437,8 @@ export function StockPage() {
                 onClick={() => setTab('movements')}
                 className={`min-h-12 flex-1 rounded-xl px-4 text-base font-bold ${
                   tab === 'movements'
-                    ? 'bg-emerald-800 text-white'
-                    : 'border border-emerald-900/20 bg-white text-emerald-950 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100'
+                    ? 'bg-brand-800 text-white'
+                    : 'border border-brand-900/20 bg-white text-brand-950 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100'
                 }`}
               >
                 Movement history ({movements.length})
@@ -456,14 +456,14 @@ export function StockPage() {
                       className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-white p-4 dark:bg-slate-900 ${
                         pur.voided
                           ? 'border-red-300 opacity-70 dark:border-red-900/50'
-                          : 'border-emerald-900/15 dark:border-slate-800'
+                          : 'border-brand-900/15 dark:border-slate-800'
                       }`}
                     >
                       <div className={pur.voided ? 'line-through' : ''}>
-                        <p className="font-bold text-emerald-950 dark:text-white">
+                        <p className="font-bold text-brand-950 dark:text-white">
                           {pur.supplier?.name ?? 'Supplier'} • {pur.purchase_date}
                         </p>
-                        <p className="text-sm text-emerald-900/80 dark:text-slate-300">
+                        <p className="text-sm text-brand-900/80 dark:text-slate-300">
                           {(pur.purchase_items ?? [])
                             .map(
                               (item) =>
@@ -505,21 +505,21 @@ export function StockPage() {
                   movements.map((m) => (
                     <div
                       key={m.id}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-900/15 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900"
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-brand-900/15 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900"
                     >
                       <div>
-                        <p className="font-bold text-emerald-950 dark:text-white">
+                        <p className="font-bold text-brand-950 dark:text-white">
                           {m.product?.name ?? 'Product'} •{' '}
                           <span className="capitalize">{m.movement_type}</span>
                         </p>
-                        <p className="text-sm text-emerald-900/80 dark:text-slate-300">
+                        <p className="text-sm text-brand-900/80 dark:text-slate-300">
                           {m.reason || 'Movement'} • {formatColomboDateTime(m.created_at)}
                         </p>
                       </div>
                       <span
                         className={`text-base font-extrabold ${
                           m.qty >= 0
-                            ? 'text-emerald-700 dark:text-emerald-400'
+                            ? 'text-brand-700 dark:text-brand-400'
                             : 'text-red-700 dark:text-red-400'
                         }`}
                       >
@@ -548,7 +548,7 @@ export function StockPage() {
               <select
                 value={supplierId}
                 onChange={(e) => setSupplierId(e.target.value)}
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               >
                 {suppliers.length === 0 && <option value="">No active suppliers</option>}
                 {suppliers.map((s) => (
@@ -564,11 +564,11 @@ export function StockPage() {
                 type="date"
                 value={purchaseDate}
                 onChange={(e) => setPurchaseDate(e.target.value)}
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             {products.map((p) => (
-              <div key={p.id} className="rounded-xl border border-emerald-900/15 p-3 dark:border-slate-700">
+              <div key={p.id} className="rounded-xl border border-brand-900/15 p-3 dark:border-slate-700">
                 <p className="mb-2 font-bold">
                   {p.name} ({p.unit})
                 </p>
@@ -586,7 +586,7 @@ export function StockPage() {
                         [p.id]: { ...purchaseLines[p.id], qty: e.target.value },
                       })
                     }
-                    className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   />
                   <input
                     type="number"
@@ -601,7 +601,7 @@ export function StockPage() {
                         [p.id]: { ...purchaseLines[p.id], cost: e.target.value },
                       })
                     }
-                    className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   />
                 </div>
               </div>
@@ -613,7 +613,7 @@ export function StockPage() {
                 value={purchaseNotes}
                 onChange={(e) => setPurchaseNotes(e.target.value)}
                 placeholder="Bill number or note"
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <button
@@ -635,7 +635,7 @@ export function StockPage() {
                 {formError}
               </p>
             )}
-            <p className="text-sm text-emerald-900/80 dark:text-slate-300">
+            <p className="text-sm text-brand-900/80 dark:text-slate-300">
               Current stock: <strong>{formatQty(adjustProduct.current_qty, adjustProduct.unit)}</strong>. Use a minus sign (e.g. -5) for broken or spoiled items.
             </p>
             <div>
@@ -647,7 +647,7 @@ export function StockPage() {
                 value={adjustQty}
                 onChange={(e) => setAdjustQty(e.target.value)}
                 placeholder="e.g. -10 or 5"
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <div>
@@ -658,7 +658,7 @@ export function StockPage() {
                 value={adjustReason}
                 onChange={(e) => setAdjustReason(e.target.value)}
                 placeholder="Broken, spoiled, or counted difference"
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <button
@@ -680,7 +680,7 @@ export function StockPage() {
                 {formError}
               </p>
             )}
-            <p className="text-sm text-emerald-900/80 dark:text-slate-300">
+            <p className="text-sm text-brand-900/80 dark:text-slate-300">
               Entered once when starting with existing stock.
             </p>
             <div>
@@ -692,7 +692,7 @@ export function StockPage() {
                 inputMode={openingProduct.unit === 'eggs' ? 'numeric' : 'decimal'}
                 value={openingQty}
                 onChange={(e) => setOpeningQty(e.target.value)}
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <div>
@@ -704,7 +704,7 @@ export function StockPage() {
                 inputMode="decimal"
                 value={openingCost}
                 onChange={(e) => setOpeningCost(e.target.value)}
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <button
@@ -735,7 +735,7 @@ export function StockPage() {
                 inputMode="decimal"
                 value={editPrice}
                 onChange={(e) => setEditPrice(e.target.value)}
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <div>
@@ -747,7 +747,7 @@ export function StockPage() {
                 inputMode={editProduct.unit === 'eggs' ? 'numeric' : 'decimal'}
                 value={editLowLevel}
                 onChange={(e) => setEditLowLevel(e.target.value)}
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <button
@@ -769,7 +769,7 @@ export function StockPage() {
                 {formError}
               </p>
             )}
-            <p className="text-sm text-emerald-900/80 dark:text-slate-300">
+            <p className="text-sm text-brand-900/80 dark:text-slate-300">
               Voiding removes this purchase from stock and recalculates average cost. Blocked if stock would drop below zero.
             </p>
             <div>
@@ -780,7 +780,7 @@ export function StockPage() {
                 value={voidReason}
                 onChange={(e) => setVoidReason(e.target.value)}
                 placeholder="Wrong bill or cancelled order"
-                className="min-h-12 w-full rounded-xl border border-emerald-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <button

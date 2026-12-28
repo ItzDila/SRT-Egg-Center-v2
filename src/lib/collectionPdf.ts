@@ -17,7 +17,7 @@ export function buildPaymentReceiptPdf(receipt: PaymentReceipt): jsPDF {
   doc.text('Payment Receipt', rightX, y, { align: 'right' })
   y += 6
 
-  doc.setDrawColor(23, 97, 63)
+  doc.setDrawColor(138, 44, 23)
   doc.setLineWidth(0.6)
   doc.line(margin, y, rightX, y)
   y += 8
@@ -51,7 +51,7 @@ export function buildPaymentReceiptPdf(receipt: PaymentReceipt): jsPDF {
   y += 5
 
   // Summary box
-  doc.setFillColor(240, 246, 243)
+  doc.setFillColor(255, 243, 237)
   doc.rect(margin, y, 148 - margin * 2, 34, 'F')
   let boxY = y + 7
 
@@ -139,7 +139,7 @@ export function downloadCustomerStatementPdf(
   doc.text('Customer Statement', rightX, y, { align: 'right' })
   y += 6
 
-  doc.setDrawColor(23, 97, 63)
+  doc.setDrawColor(138, 44, 23)
   doc.setLineWidth(0.6)
   doc.line(margin, y, rightX, y)
   y += 7
@@ -159,7 +159,7 @@ export function downloadCustomerStatementPdf(
   y += 8
 
   // Table header
-  doc.setFillColor(240, 246, 243)
+  doc.setFillColor(255, 243, 237)
   doc.rect(margin, y, 210 - margin * 2, 7, 'F')
   doc.setFontSize(9)
   doc.text('Date', margin + 2, y + 4.8)

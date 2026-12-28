@@ -1,57 +1,24 @@
-import { LogOut } from 'lucide-react'
+import { LogOut, Truck } from 'lucide-react'
 import { Outlet } from 'react-router-dom'
+import { UserAvatar } from '../components/UserAvatar'
 import { useAuth } from '../context/AuthContext'
-import { useFeedback } from '../context/FeedbackContext'
 import { ThemeToggleButton } from '../context/ThemeContext'
-import { getPendingQueueCount } from '../lib/offlineDb'
 
 export function DeliveryLayout() {
   const { profile, signOut } = useAuth()
-  const { confirm } = useFeedback()
-
-  async function handleLogout() {
-    const pendingCount = await getPendingQueueCount().catch(() => 0)
-    if (pendingCount > 0) {
-      const ok = await confirm({
-        title: 'Offline deliveries waiting',
-        message: `You have ${pendingCount} offline ${pendingCount === 1 ? 'delivery' : 'deliveries'} not yet synced. Log out anyway?`,
-        confirmLabel: 'Log out',
-        tone: 'danger',
-      })
-      if (!ok) return
-    }
-    await signOut()
-  }
 
   return (
-    <div className="min-h-screen bg-emerald-50 text-emerald-950 dark:bg-slate-950 dark:text-slate-100">
-      <header className="sticky top-0 z-20 border-b border-emerald-900/15 bg-white/95 backdrop-blur-xs dark:border-slate-800 dark:bg-slate-900/95">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
-          <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
-              SRT Egg Center
-            </p>
-            <p className="truncate text-base font-bold text-emerald-950 dark:text-white">
-              {profile?.full_name ?? 'Delivery'}
-            </p>
+    <div className="app-shell min-h-screen bg-slate-50 text-slate-950 dark:bg-slate-950 dark:text-slate-100">
+      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90">
+        <div className="mx-auto flex h-[4.5rem] max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="brand-mark flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"><Truck className="h-5 w-5" aria-hidden="true" /></div>
+            <div className="min-w-0"><p className="truncate text-sm font-bold tracking-tight">SRT Egg Center</p><p className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400"><UserAvatar name={profile?.full_name ?? 'Delivery'} role="delivery" size="sm" /><span className="truncate">{profile?.full_name ?? 'Delivery'} · Delivery</span></p></div>
           </div>
-          <div className="flex items-center gap-2">
-            <ThemeToggleButton />
-            <button
-              type="button"
-              onClick={() => void handleLogout()}
-              className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl border border-emerald-900/20 bg-emerald-50 px-4 py-2 text-base font-semibold text-emerald-950 transition-transform active:scale-[0.99] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
-            >
-              <LogOut className="h-5 w-5" aria-hidden="true" />
-              <span>Log out</span>
-            </button>
-          </div>
+          <div className="flex shrink-0 items-center gap-2"><ThemeToggleButton /><button type="button" onClick={() => void signOut()} aria-label="Log out" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-900"><LogOut className="h-4 w-4" aria-hidden="true" /><span className="hidden sm:inline">Log out</span></button></div>
         </div>
       </header>
-
-      <main className="mx-auto max-w-3xl p-4 pb-10">
-        <Outlet />
-      </main>
+      <main className="mx-auto max-w-5xl px-4 py-5 pb-10 sm:px-6 sm:py-8"><Outlet /></main>
     </div>
   )
 }

@@ -80,14 +80,14 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
               className={`pointer-events-auto flex items-center justify-between gap-3 rounded-2xl border p-3.5 shadow-lg ${
                 t.type === 'error'
                   ? 'border-red-300 bg-red-50 text-red-950 dark:border-red-800 dark:bg-red-950 dark:text-red-100'
-                  : 'border-emerald-400 bg-emerald-50 text-emerald-950 dark:border-emerald-700 dark:bg-emerald-950 dark:text-emerald-100'
+                  : 'border-brand-400 bg-brand-50 text-brand-950 dark:border-brand-700 dark:bg-brand-950 dark:text-brand-100'
               }`}
             >
               <div className="flex items-center gap-2.5">
                 {t.type === 'error' ? (
                   <AlertCircle className="h-5 w-5 shrink-0 text-red-600 dark:text-red-400" aria-hidden="true" />
                 ) : (
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-brand-700 dark:text-brand-400" aria-hidden="true" />
                 )}
                 <p className="text-sm font-semibold">{t.message}</p>
               </div>
@@ -123,14 +123,14 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ duration: 0.16 }}
-              className="w-full max-w-sm rounded-2xl border border-emerald-900/15 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+              className="w-full max-w-sm rounded-2xl border border-brand-900/15 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900"
             >
               <div className="flex items-start gap-3">
                 <div
                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
                     pending.tone === 'danger'
                       ? 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-400'
-                      : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                      : 'bg-brand-100 text-brand-800 dark:bg-brand-950 dark:text-brand-300'
                   }`}
                 >
                   <HelpCircle className="h-6 w-6" aria-hidden="true" />
@@ -138,13 +138,13 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
                 <div>
                   <h2
                     id="confirm-dialog-title"
-                    className="text-lg font-bold text-emerald-950 dark:text-white"
+                    className="text-lg font-bold text-brand-950 dark:text-white"
                   >
                     {pending.title}
                   </h2>
                   <p
                     id="confirm-dialog-desc"
-                    className="mt-1 text-base text-emerald-900/80 dark:text-slate-300"
+                    className="mt-1 text-base text-brand-900/80 dark:text-slate-300"
                   >
                     {pending.message}
                   </p>
@@ -155,7 +155,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
                 <button
                   type="button"
                   onClick={() => handleDecision(false)}
-                  className="min-h-12 flex-1 rounded-xl border border-emerald-900/20 bg-white px-4 text-base font-semibold text-emerald-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="min-h-12 flex-1 rounded-xl border border-brand-900/20 bg-white px-4 text-base font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
                   {pending.cancelLabel ?? 'Cancel'}
                 </button>

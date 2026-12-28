@@ -40,6 +40,8 @@ export interface PaymentListRow {
   paid_at: string
   status: 'completed' | 'voided'
   void_reason: string | null
+  voided_at: string | null
+  voided_by_name: string | null
 }
 
 export interface StatementEntry {

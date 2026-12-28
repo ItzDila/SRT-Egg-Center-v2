@@ -273,10 +273,10 @@ export function NewDeliveryModal({
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 14, scale: 0.98 }}
         transition={{ duration: 0.16 }}
-        className="flex h-full w-full flex-col bg-emerald-50 text-emerald-950 sm:h-auto sm:max-h-[92vh] sm:max-w-xl sm:rounded-2xl sm:border sm:border-emerald-900/15 sm:shadow-xl dark:bg-slate-950 dark:text-slate-100 sm:dark:border-slate-800"
+        className="flex h-full w-full flex-col bg-brand-50 text-brand-950 sm:h-auto sm:max-h-[92vh] sm:max-w-xl sm:rounded-2xl sm:border sm:border-brand-900/15 sm:shadow-xl dark:bg-slate-950 dark:text-slate-100 sm:dark:border-slate-800"
       >
         {/* Top bar */}
-        <div className="flex items-center justify-between gap-2 border-b border-emerald-900/15 bg-white px-4 py-3 sm:rounded-t-2xl dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center justify-between gap-2 border-b border-brand-900/15 bg-white px-4 py-3 sm:rounded-t-2xl dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2">
             {(step === 'items' || step === 'review') && (
               <button
@@ -284,7 +284,7 @@ export function NewDeliveryModal({
                 disabled={saving}
                 onClick={() => setStep(step === 'review' ? 'items' : 'shop')}
                 aria-label="Back"
-                className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-emerald-900/20 bg-emerald-50 dark:border-slate-700 dark:bg-slate-800"
+                className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-brand-900/20 bg-brand-50 dark:border-slate-700 dark:bg-slate-800"
               >
                 <ArrowLeft className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -301,7 +301,7 @@ export function NewDeliveryModal({
             disabled={saving}
             onClick={() => void handleRequestClose()}
             aria-label="Close"
-            className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-emerald-900/20 bg-emerald-50 dark:border-slate-700 dark:bg-slate-800"
+            className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-brand-900/20 bg-brand-50 dark:border-slate-700 dark:bg-slate-800"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -312,14 +312,14 @@ export function NewDeliveryModal({
           {step === 'shop' && (
             <>
               <div className="relative">
-                <Search className="pointer-events-none absolute top-3.5 left-3.5 h-5 w-5 text-emerald-900/50 dark:text-slate-400" aria-hidden="true" />
+                <Search className="pointer-events-none absolute top-3.5 left-3.5 h-5 w-5 text-brand-900/50 dark:text-slate-400" aria-hidden="true" />
                 <input
                   type="search"
                   value={shopSearch}
                   onChange={(e) => setShopSearch(e.target.value)}
                   placeholder="Search shop or restaurant"
                   aria-label="Search shop"
-                  className="min-h-12 w-full rounded-xl border border-emerald-900/20 bg-white py-2.5 pr-4 pl-11 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  className="min-h-12 w-full rounded-xl border border-brand-900/20 bg-white py-2.5 pr-4 pl-11 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                 />
               </div>
 
@@ -338,14 +338,14 @@ export function NewDeliveryModal({
                       key={c.id}
                       type="button"
                       onClick={() => void selectShop(c)}
-                      className="flex min-h-16 w-full items-center gap-3 rounded-2xl border border-emerald-900/15 bg-white p-4 text-left shadow-xs active:scale-[0.99] transition-transform dark:border-slate-800 dark:bg-slate-900"
+                      className="flex min-h-16 w-full items-center gap-3 rounded-2xl border border-brand-900/15 bg-white p-4 text-left shadow-xs active:scale-[0.99] transition-transform dark:border-slate-800 dark:bg-slate-900"
                     >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-800 dark:bg-brand-950 dark:text-brand-300">
                         <Store className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-lg font-bold">{c.name}</p>
-                        <p className="truncate text-sm capitalize text-emerald-900/75 dark:text-slate-300">
+                        <p className="truncate text-sm capitalize text-brand-900/75 dark:text-slate-300">
                           {c.type} {c.address ? `• ${c.address}` : ''}
                         </p>
                       </div>
@@ -358,8 +358,8 @@ export function NewDeliveryModal({
 
           {step === 'items' && selectedShop && (
             <>
-              <div className="rounded-2xl border border-emerald-900/15 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
-                <p className="text-xs font-semibold uppercase text-emerald-700 dark:text-emerald-400">Delivering to</p>
+              <div className="rounded-2xl border border-brand-900/15 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-semibold uppercase text-brand-700 dark:text-brand-400">Delivering to</p>
                 <p className="text-lg font-bold">{selectedShop.name}</p>
               </div>
 
@@ -381,17 +381,17 @@ export function NewDeliveryModal({
                     return (
                       <div
                         key={item.id}
-                        className="rounded-2xl border border-emerald-900/15 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+                        className="rounded-2xl border border-brand-900/15 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <h3 className="text-lg font-bold">{item.name}</h3>
-                            <p className="text-sm text-emerald-900/80 dark:text-slate-300">
+                            <p className="text-sm text-brand-900/80 dark:text-slate-300">
                               Stock: <strong>{formatQty(item.available_qty, item.unit)}</strong> • {formatLkr(item.sale_price)}/{item.unit === 'eggs' ? 'egg' : 'L'}
                             </p>
                           </div>
                           {lineTotal > 0 && (
-                            <span className="rounded-lg bg-emerald-100 px-2.5 py-1 text-base font-bold text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
+                            <span className="rounded-lg bg-brand-100 px-2.5 py-1 text-base font-bold text-brand-900 dark:bg-brand-950 dark:text-brand-300">
                               {formatLkr(lineTotal)}
                             </span>
                           )}
@@ -402,7 +402,7 @@ export function NewDeliveryModal({
                             type="button"
                             onClick={() => stepQty(item, -1)}
                             aria-label={`Decrease ${item.name}`}
-                            className="inline-flex min-h-12 min-w-14 items-center justify-center rounded-xl border border-emerald-900/20 bg-emerald-50 text-emerald-950 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                            className="inline-flex min-h-12 min-w-14 items-center justify-center rounded-xl border border-brand-900/20 bg-brand-50 text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                           >
                             <Minus className="h-6 w-6" aria-hidden="true" />
                           </button>
@@ -415,7 +415,7 @@ export function NewDeliveryModal({
                             placeholder="0"
                             value={qtyMap[item.id] ?? ''}
                             onChange={(e) => updateQty(item.id, e.target.value)}
-                            className="min-h-12 min-w-0 flex-1 rounded-xl border border-emerald-900/25 bg-white px-3 text-center text-xl font-bold dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                            className="min-h-12 min-w-0 flex-1 rounded-xl border border-brand-900/25 bg-white px-3 text-center text-xl font-bold dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                           />
                           <button
                             type="button"
@@ -442,18 +442,18 @@ export function NewDeliveryModal({
                 </p>
               )}
 
-              <div className="rounded-2xl border border-emerald-900/15 bg-white p-4 space-y-3 dark:border-slate-800 dark:bg-slate-900">
+              <div className="rounded-2xl border border-brand-900/15 bg-white p-4 space-y-3 dark:border-slate-800 dark:bg-slate-900">
                 <div>
-                  <p className="text-xs font-semibold uppercase text-emerald-700 dark:text-emerald-400">Customer</p>
+                  <p className="text-xs font-semibold uppercase text-brand-700 dark:text-brand-400">Customer</p>
                   <p className="text-lg font-bold">{selectedShop.name}</p>
                 </div>
 
-                <div className="divide-y divide-emerald-900/10 border-t border-emerald-900/10 pt-2 dark:divide-slate-800 dark:border-slate-800">
+                <div className="divide-y divide-brand-900/10 border-t border-brand-900/10 pt-2 dark:divide-slate-800 dark:border-slate-800">
                   {selectedItems.map((it) => (
                     <div key={it.id} className="flex items-center justify-between py-2">
                       <div>
                         <p className="font-bold">{it.name}</p>
-                        <p className="text-sm text-emerald-900/75 dark:text-slate-300">
+                        <p className="text-sm text-brand-900/75 dark:text-slate-300">
                           {formatQty(it.qty, it.unit)} × {formatLkr(it.sale_price)}
                         </p>
                       </div>
@@ -462,16 +462,16 @@ export function NewDeliveryModal({
                   ))}
                 </div>
 
-                <div className="space-y-1.5 border-t border-emerald-900/15 pt-3 text-base dark:border-slate-800">
+                <div className="space-y-1.5 border-t border-brand-900/15 pt-3 text-base dark:border-slate-800">
                   <div className="flex justify-between font-bold">
                     <span>Delivery Total</span>
                     <span>{formatLkr(deliveryTotal)}</span>
                   </div>
-                  <div className="flex justify-between text-emerald-900/80 dark:text-slate-300">
+                  <div className="flex justify-between text-brand-900/80 dark:text-slate-300">
                     <span>Previous Balance</span>
                     <span>{formatLkr(prevBalance)}</span>
                   </div>
-                  <div className="flex justify-between text-lg font-extrabold text-emerald-800 dark:text-emerald-400">
+                  <div className="flex justify-between text-lg font-extrabold text-brand-800 dark:text-brand-400">
                     <span>New Balance</span>
                     <span>{formatLkr(prevBalance + deliveryTotal)}</span>
                   </div>
@@ -482,13 +482,13 @@ export function NewDeliveryModal({
 
           {step === 'success' && receipt && (
             <div className="space-y-4">
-              <div className="flex flex-col items-center gap-2 rounded-2xl border border-emerald-400 bg-white p-6 text-center dark:border-emerald-700 dark:bg-slate-900">
-                <CheckCircle2 className="h-12 w-12 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+              <div className="flex flex-col items-center gap-2 rounded-2xl border border-brand-400 bg-white p-6 text-center dark:border-brand-700 dark:bg-slate-900">
+                <CheckCircle2 className="h-12 w-12 text-brand-700 dark:text-brand-400" aria-hidden="true" />
                 <h3 className="text-xl font-bold">{receipt.delivery_number}</h3>
-                <p className="text-base text-emerald-900/80 dark:text-slate-300">
+                <p className="text-base text-brand-900/80 dark:text-slate-300">
                   {receipt.customer_name} • <strong>{formatLkr(receipt.total)}</strong>
                 </p>
-                <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-400">
+                <p className="text-sm font-semibold text-brand-800 dark:text-brand-400">
                   New balance: {formatLkr(receipt.new_balance)}
                 </p>
               </div>
@@ -511,7 +511,7 @@ export function NewDeliveryModal({
                 <button
                   type="button"
                   onClick={() => void handleShare()}
-                  className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl border border-emerald-900/20 bg-white px-5 text-lg font-bold text-emerald-950 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl border border-brand-900/20 bg-white px-5 text-lg font-bold text-brand-950 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                 >
                   <Share2 className="h-5 w-5" aria-hidden="true" />
                   <span>Share</span>
@@ -519,7 +519,7 @@ export function NewDeliveryModal({
                 <button
                   type="button"
                   onClick={handleStartAnother}
-                  className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 text-lg font-bold text-emerald-950"
+                  className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 text-lg font-bold text-white"
                 >
                   <Plus className="h-5 w-5" aria-hidden="true" />
                   <span>New delivery</span>
@@ -531,7 +531,7 @@ export function NewDeliveryModal({
 
         {/* Sticky footer for Items & Review steps */}
         {step === 'items' && (
-          <div className="border-t border-emerald-900/15 bg-white p-4 sm:rounded-b-2xl dark:border-slate-800 dark:bg-slate-900">
+          <div className="border-t border-brand-900/15 bg-white p-4 sm:rounded-b-2xl dark:border-slate-800 dark:bg-slate-900">
             <div className="mb-3 flex items-center justify-between text-lg font-bold">
               <span>Total</span>
               <span>{formatLkr(deliveryTotal)}</span>
@@ -547,7 +547,7 @@ export function NewDeliveryModal({
         )}
 
         {step === 'review' && (
-          <div className="border-t border-emerald-900/15 bg-white p-4 sm:rounded-b-2xl dark:border-slate-800 dark:bg-slate-900">
+          <div className="border-t border-brand-900/15 bg-white p-4 sm:rounded-b-2xl dark:border-slate-800 dark:bg-slate-900">
             <button
               type="button"
               disabled={saving}

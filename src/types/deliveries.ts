@@ -60,6 +60,8 @@ export interface DeliveryListRow {
   new_balance: number
   status: 'completed' | 'voided'
   void_reason: string | null
+  voided_at: string | null
+  voided_by_name: string | null
   customer_name: string
   driver_name: string
 }

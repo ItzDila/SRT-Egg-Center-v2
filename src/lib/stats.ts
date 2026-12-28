@@ -73,7 +73,8 @@ export async function fetchOwnerStats(startDate: string, endDate: string): Promi
           id: String(o.id),
           name: String(o.name),
           balance: Number(o.balance ?? 0),
-          oldest_delivery_at: o.oldest_delivery_at ? String(o.oldest_delivery_at) : null,
+          oldest_unpaid_at: o.oldest_unpaid_at ? String(o.oldest_unpaid_at) : null,
+          days_overdue: Number(o.days_overdue ?? 0),
         }))
       : [],
   }

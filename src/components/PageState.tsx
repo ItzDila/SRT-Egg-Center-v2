@@ -4,10 +4,10 @@ export function LoadingState({ message = 'Loading...' }: { message?: string }) {
   return (
     <div
       role="status"
-      className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-emerald-900/15 bg-white p-8 text-center shadow-xs dark:border-slate-800 dark:bg-slate-900"
+      className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-brand-900/15 bg-white p-8 text-center shadow-xs dark:border-slate-800 dark:bg-slate-900"
     >
-      <Loader2 className="h-8 w-8 animate-spin text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-      <p className="text-base font-medium text-emerald-950 dark:text-slate-100">{message}</p>
+      <Loader2 className="h-8 w-8 animate-spin text-brand-700 dark:text-brand-400" aria-hidden="true" />
+      <p className="text-base font-medium text-brand-950 dark:text-slate-100">{message}</p>
     </div>
   )
 }
@@ -24,12 +24,12 @@ export function EmptyState({
   onAction?: () => void
 }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-emerald-900/15 bg-white p-8 text-center shadow-xs dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+    <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-brand-900/15 bg-white p-8 text-center shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-100 text-brand-800 dark:bg-brand-950 dark:text-brand-300">
         <Inbox className="h-6 w-6" aria-hidden="true" />
       </div>
-      <h2 className="text-lg font-bold text-emerald-950 dark:text-white">{title}</h2>
-      <p className="max-w-xs text-base text-emerald-900/80 dark:text-slate-300">{description}</p>
+      <h2 className="text-lg font-bold text-brand-950 dark:text-white">{title}</h2>
+      <p className="max-w-xs text-base text-brand-900/80 dark:text-slate-300">{description}</p>
       {actionLabel && onAction && (
         <button
           type="button"
