@@ -27,7 +27,7 @@ import type {
   DeliveryCustomer,
   DeliveryReceipt,
 } from '../types/deliveries'
-import { formatLkr, formatQty } from '../types/masterData'
+import { EGGS_PER_TRAY, formatLkr, formatQty, formatStockQty } from '../types/masterData'
 
 type Step = 'shop' | 'items' | 'review' | 'success'
 
@@ -152,7 +152,7 @@ export function NewDeliveryModal({
 
   function stepQty(item: DeliveryCatalogItem, delta: number) {
     const current = Number(qtyMap[item.id] || 0)
-    const stepSize = item.unit === 'eggs' ? 10 * delta : 1 * delta
+    const stepSize = item.unit === 'eggs' ? EGGS_PER_TRAY * delta : 1 * delta
     const next = Math.max(0, Math.round((current + stepSize) * 100) / 100)
     updateQty(item.id, next === 0 ? '' : String(next))
   }
@@ -266,14 +266,14 @@ export function NewDeliveryModal({
       role="dialog"
       aria-modal="true"
       aria-label="New delivery"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 sm:p-4"
+      className="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/60 sm:p-4"
     >
       <motion.div
         initial={{ opacity: 0, y: 18, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 14, scale: 0.98 }}
         transition={{ duration: 0.16 }}
-        className="flex h-full w-full flex-col bg-brand-50 text-brand-950 sm:h-auto sm:max-h-[92vh] sm:max-w-xl sm:rounded-2xl sm:border sm:border-brand-900/15 sm:shadow-xl dark:bg-slate-950 dark:text-slate-100 sm:dark:border-slate-800"
+        className="modal-sheet flex h-full w-full flex-col bg-brand-50 text-brand-950 sm:h-auto sm:max-h-[92vh] sm:max-w-xl sm:rounded-2xl sm:border sm:border-brand-900/15 sm:shadow-xl dark:bg-slate-950 dark:text-slate-100 sm:dark:border-slate-800"
       >
         {/* Top bar */}
         <div className="flex items-center justify-between gap-2 border-b border-brand-900/15 bg-white px-4 py-3 sm:rounded-t-2xl dark:border-slate-800 dark:bg-slate-900">
@@ -386,8 +386,8 @@ export function NewDeliveryModal({
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <h3 className="text-lg font-bold">{item.name}</h3>
-                            <p className="text-sm text-brand-900/80 dark:text-slate-300">
-                              Stock: <strong>{formatQty(item.available_qty, item.unit)}</strong> • {formatLkr(item.sale_price)}/{item.unit === 'eggs' ? 'egg' : 'L'}
+                            <p className="text-base text-brand-900/80 dark:text-slate-300">
+                              Stock: <strong>{formatStockQty(item.available_qty, item.unit)}</strong> • {formatLkr(item.sale_price)}/{item.unit === 'eggs' ? 'egg' : 'L'}
                             </p>
                           </div>
                           {lineTotal > 0 && (
@@ -397,35 +397,60 @@ export function NewDeliveryModal({
                           )}
                         </div>
 
-                        <div className="mt-3 flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => stepQty(item, -1)}
-                            aria-label={`Decrease ${item.name}`}
-                            className="inline-flex min-h-12 min-w-14 items-center justify-center rounded-xl border border-brand-900/20 bg-brand-50 text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                          >
-                            <Minus className="h-6 w-6" aria-hidden="true" />
-                          </button>
-                          <input
-                            type="number"
-                            min="0"
-                            step={item.unit === 'eggs' ? '1' : '0.01'}
-                            inputMode={item.unit === 'eggs' ? 'numeric' : 'decimal'}
-                            aria-label={`${item.name} quantity`}
-                            placeholder="0"
-                            value={qtyMap[item.id] ?? ''}
-                            onChange={(e) => updateQty(item.id, e.target.value)}
-                            className="min-h-12 min-w-0 flex-1 rounded-xl border border-brand-900/25 bg-white px-3 text-center text-xl font-bold dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                          />
-                          <button
-                            type="button"
-                            onClick={() => stepQty(item, 1)}
-                            aria-label={`Increase ${item.name}`}
-                            className="inline-flex min-h-12 min-w-14 items-center justify-center rounded-xl bg-emerald-800 text-white"
-                          >
-                            <Plus className="h-6 w-6" aria-hidden="true" />
-                          </button>
-                        </div>
+                        {item.unit === 'eggs' ? (
+                          <>
+                            <div className="mt-3 grid grid-cols-2 gap-3">
+                              <label className="text-base font-semibold">
+                                Full trays ({EGGS_PER_TRAY})
+                                <input
+                                  type="number"
+                                  min="0"
+                                  step="1"
+                                  inputMode="numeric"
+                                  aria-label={`${item.name} full trays`}
+                                  value={qty > 0 ? Math.floor(qty / EGGS_PER_TRAY) : ''}
+                                  onChange={(e) => {
+                                    const trays = Math.max(0, Math.trunc(Number(e.target.value) || 0))
+                                    const loose = qty % EGGS_PER_TRAY
+                                    updateQty(item.id, String(trays * EGGS_PER_TRAY + loose))
+                                  }}
+                                  className="mt-1 min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-center text-lg font-bold dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                />
+                              </label>
+                              <label className="text-base font-semibold">
+                                Loose eggs
+                                <input
+                                  type="number"
+                                  min="0"
+                                  max={EGGS_PER_TRAY - 1}
+                                  step="1"
+                                  inputMode="numeric"
+                                  aria-label={`${item.name} loose eggs`}
+                                  value={qty > 0 ? qty % EGGS_PER_TRAY : ''}
+                                  onChange={(e) => {
+                                    const loose = Math.min(EGGS_PER_TRAY - 1, Math.max(0, Math.trunc(Number(e.target.value) || 0)))
+                                    const trays = Math.floor(qty / EGGS_PER_TRAY)
+                                    updateQty(item.id, String(trays * EGGS_PER_TRAY + loose))
+                                  }}
+                                  className="mt-1 min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-center text-lg font-bold dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                />
+                              </label>
+                            </div>
+                            <div className="mt-2 flex items-center justify-between gap-2">
+                              <p className="min-w-0 text-base font-semibold">Total: {formatStockQty(qty, item.unit)}</p>
+                              <div className="flex shrink-0 gap-2">
+                                <button type="button" onClick={() => stepQty(item, -1)} aria-label="Decrease one egg tray" className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-brand-900/20 bg-brand-50 text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-white"><Minus className="h-5 w-5" aria-hidden="true" /></button>
+                                <button type="button" onClick={() => stepQty(item, 1)} aria-label="Add one egg tray" className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl bg-emerald-800 text-white"><Plus className="h-5 w-5" aria-hidden="true" /></button>
+                              </div>
+                            </div>
+                          </>
+                        ) : (
+                          <div className="mt-3 flex items-center gap-2">
+                            <button type="button" onClick={() => stepQty(item, -1)} aria-label={`Decrease ${item.name}`} className="inline-flex min-h-12 min-w-14 items-center justify-center rounded-xl border border-brand-900/20 bg-brand-50 text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-white"><Minus className="h-6 w-6" aria-hidden="true" /></button>
+                            <input type="number" min="0" step="0.01" inputMode="decimal" aria-label={`${item.name} quantity in litres`} placeholder="0.00 L" value={qtyMap[item.id] ?? ''} onChange={(e) => updateQty(item.id, e.target.value)} className="min-h-12 min-w-0 flex-1 rounded-xl border border-brand-900/25 bg-white px-3 text-center text-xl font-bold dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+                            <button type="button" onClick={() => stepQty(item, 1)} aria-label={`Increase ${item.name}`} className="inline-flex min-h-12 min-w-14 items-center justify-center rounded-xl bg-emerald-800 text-white"><Plus className="h-6 w-6" aria-hidden="true" /></button>
+                          </div>
+                        )}
                       </div>
                     )
                   })}
@@ -531,7 +556,7 @@ export function NewDeliveryModal({
 
         {/* Sticky footer for Items & Review steps */}
         {step === 'items' && (
-          <div className="border-t border-brand-900/15 bg-white p-4 sm:rounded-b-2xl dark:border-slate-800 dark:bg-slate-900">
+          <div className="modal-footer border-t border-brand-900/15 bg-white p-4 sm:rounded-b-2xl dark:border-slate-800 dark:bg-slate-900">
             <div className="mb-3 flex items-center justify-between text-lg font-bold">
               <span>Total</span>
               <span>{formatLkr(deliveryTotal)}</span>
@@ -547,7 +572,7 @@ export function NewDeliveryModal({
         )}
 
         {step === 'review' && (
-          <div className="border-t border-brand-900/15 bg-white p-4 sm:rounded-b-2xl dark:border-slate-800 dark:bg-slate-900">
+          <div className="modal-footer border-t border-brand-900/15 bg-white p-4 sm:rounded-b-2xl dark:border-slate-800 dark:bg-slate-900">
             <button
               type="button"
               disabled={saving}

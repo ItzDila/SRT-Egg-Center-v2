@@ -1,4 +1,5 @@
 export type ProductUnit = 'eggs' | 'L'
+export const EGGS_PER_TRAY = 30
 export type CustomerType = 'shop' | 'restaurant'
 export type MovementType = 'opening' | 'purchase' | 'delivery' | 'adjustment' | 'void'
 
@@ -95,6 +96,14 @@ export function formatQty(qty: number, unit: ProductUnit): string {
     return `${Math.trunc(qty).toLocaleString('en-LK')} eggs`
   }
   return `${Number(qty).toLocaleString('en-LK', { maximumFractionDigits: 2 })} L`
+}
+
+export function formatStockQty(qty: number, unit: ProductUnit): string {
+  if (unit !== 'eggs') return formatQty(qty, unit)
+  const total = Math.trunc(qty)
+  const trays = Math.floor(total / EGGS_PER_TRAY)
+  const loose = total % EGGS_PER_TRAY
+  return `${trays} ${trays === 1 ? 'tray' : 'trays'} + ${loose} loose eggs (${total.toLocaleString('en-LK')} total)`
 }
 
 export function todayColomboDate(): string {

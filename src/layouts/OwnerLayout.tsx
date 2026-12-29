@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext'
 import { ThemeToggleButton } from '../context/ThemeContext'
 
 const mobileNavItems = [
-  { to: '/owner/stats', label: 'Overview', icon: BarChart3 },
+  { to: '/owner/stats', label: 'Home', icon: BarChart3 },
   { to: '/owner/deliver', label: 'Deliver', icon: Truck },
   { to: '/owner/collect', label: 'Collect', icon: HandCoins },
   { to: '/owner/stock', label: 'Stock', icon: Boxes },

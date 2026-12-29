@@ -59,8 +59,9 @@ describe('Step 5 Owner Stats', () => {
     expect(screen.getByText('Stock value').parentElement).toHaveTextContent('Rs 2,975.00')
     expect(screen.getByText('Breakage / spoilage').parentElement).toHaveTextContent('Rs 70.00')
 
-    // Products with no sales are hidden; sold products show qty/sales/profit/margin
-    expect(screen.queryByText('Coconut oil')).not.toBeInTheDocument()
+    // Catalog products remain visible in Stats even when they have no sales.
+    expect(screen.getByText('Coconut oil')).toBeInTheDocument()
+    expect(screen.getByText(/Sold 0 L/)).toBeInTheDocument()
     expect(screen.getByText('Eggs')).toBeInTheDocument()
     expect(screen.getByText(/Sold 13 eggs/)).toBeInTheDocument()
 
@@ -134,7 +135,8 @@ describe('Step 5 Owner Stats', () => {
     })
 
     render(<StatsPage />)
-    expect(await screen.findByText('No sales in this period.')).toBeInTheDocument()
+    expect(await screen.findByText('Eggs')).toBeInTheDocument()
+    expect(screen.getByText(/Sold 0 eggs/)).toBeInTheDocument()
     expect(screen.getByText('No shop is more than 7 days overdue.')).toBeInTheDocument()
     expect(screen.getByText('All stock levels are healthy.')).toBeInTheDocument()
     expect(screen.queryByText('Profit by customer')).not.toBeInTheDocument()

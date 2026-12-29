@@ -49,6 +49,17 @@ describe('Step 2 UI & Theme', () => {
         average_cost: 750,
         has_movements: false,
       },
+      {
+        id: 'p3',
+        name: 'Palm Oil',
+        unit: 'L',
+        sale_price: 0,
+        low_stock_level: 0,
+        active: true,
+        current_qty: 0,
+        average_cost: 0,
+        has_movements: false,
+      },
     ])
     vi.spyOn(masterData, 'fetchSuppliers').mockResolvedValue([])
     vi.spyOn(masterData, 'fetchRecentPurchases').mockResolvedValue([])
@@ -57,11 +68,14 @@ describe('Step 2 UI & Theme', () => {
     render(<StockPage />)
 
     await waitFor(() => {
-      expect(screen.getByText('200 eggs')).toBeInTheDocument()
+      expect(screen.getByText('6 trays + 20 loose eggs (200 total)')).toBeInTheDocument()
     })
     expect(screen.getByText('Rs 35.00')).toBeInTheDocument()
-    expect(screen.getByText('Low')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Set opening stock' })).toBeInTheDocument()
+    expect(screen.getAllByText('Low').length).toBeGreaterThan(0)
+    expect(screen.getByRole('heading', { name: 'Coconut oil' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Palm Oil' })).toBeInTheDocument()
+    expect(screen.getAllByText('0 L').length).toBeGreaterThan(0)
+    expect(screen.getByRole('button', { name: 'Opening set' })).toBeDisabled()
   })
 
   it('filters customers by search query on CustomersPage', async () => {

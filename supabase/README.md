@@ -21,13 +21,14 @@ The numbered files in [`migrations/`](migrations/) are the source of truth. Run 
 | `0005_stats.sql` | `get_owner_stats` |
 | `0006_step5_and_fixes.sql` | hardening + fixes (see below) |
 | `0007_admin_user_mutations.sql` | legacy profile schema repair + transaction-safe user mutation RPC |
+| `0008_catalog_products_backfill.sql` | restores Eggs, Palm Oil, and Coconut Oil if missing, reactivates matching inactive rows, and adds missing zero-cost records without setting prices or stock |
 
 **Already ran some of these?** Only run what is missing:
 
-- Ran `0001`–`0005` already → run **only `0006_step5_and_fixes.sql`**.
-- Ran through `0006` already → run **only `0007_admin_user_mutations.sql`**.
-- Ran `setup_step1_upload.sql` and `setup_step2_upload.sql` only → run **`setup_step3_to_5_upload.sql`** (a single paste containing migrations 0003, 0004, 0005, and 0006), then run `0007_admin_user_mutations.sql` and verify your existing owner in step 2 (do not create a second owner).
-- Ran everything through 0005 before → run `0006_step5_and_fixes.sql`, then `0007_admin_user_mutations.sql`.
+- Ran `0001`–`0005` already → run `0006_step5_and_fixes.sql`, then `0007_admin_user_mutations.sql` and `0008_catalog_products_backfill.sql`.
+- Ran through `0006` already → run `0007_admin_user_mutations.sql`, then `0008_catalog_products_backfill.sql`.
+- Ran `setup_step1_upload.sql` and `setup_step2_upload.sql` only → run **`setup_step3_to_5_upload.sql`** (a single paste containing migrations 0003, 0004, 0005, and 0006), then run `0007_admin_user_mutations.sql` and `0008_catalog_products_backfill.sql`, and verify your existing owner in step 2 (do not create a second owner).
+- Ran everything through 0005 before → run `0006_step5_and_fixes.sql`, then `0007_admin_user_mutations.sql` and `0008_catalog_products_backfill.sql`.
 
 > The `setup_step*_upload.sql` files are convenience one-paste bundles. Do not edit applied migrations — always add a new numbered file.
 
@@ -72,7 +73,7 @@ From now on, add and manage all other users in the app: **Users** screen (deskto
 
 ### Repair user records
 
-Run [`check_users_setup.sql`](check_users_setup.sql) first for a read-only inspection of profile columns, the old `on_auth_user_created` trigger, `handle_new_user()`, `is_owner()`, profile policies, and grants. After migrations `0001`–`0007`, run [`repair_users.sql`](repair_users.sql) if Auth users are missing from the app Users screen. It creates a profile for each unmatched Auth login as an **inactive delivery user**, so it is visible to the owner without gaining access. Review the email and name, then activate it or change its role from the website. If a missing profile belongs to the owner, set that verified account to owner before signing in:
+Run [`check_users_setup.sql`](check_users_setup.sql) first for a read-only inspection of profile columns, the old `on_auth_user_created` trigger, `handle_new_user()`, `is_owner()`, profile policies, and grants. After migrations `0001`–`0008`, run [`repair_users.sql`](repair_users.sql) if Auth users are missing from the app Users screen. It creates a profile for each unmatched Auth login as an **inactive delivery user**, so it is visible to the owner without gaining access. Review the email and name, then activate it or change its role from the website. If a missing profile belongs to the owner, set that verified account to owner before signing in:
 
 ```sql
 UPDATE public.profiles AS p

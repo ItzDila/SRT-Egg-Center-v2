@@ -209,11 +209,8 @@ export function StatsPage() {
           {/* By product */}
           <div className="rounded-2xl border border-brand-900/15 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
             <h2 className="mb-3 text-lg font-bold">Profit by product</h2>
-            {stats.by_product.every((p) => p.qty === 0 && p.sales === 0) ? (
-              <p className="text-sm text-brand-900/75 dark:text-slate-300">No sales in this period.</p>
-            ) : (
             <div className="space-y-2">
-              {stats.by_product.filter((p) => p.qty > 0 || p.sales > 0).map((p) => (
+              {stats.by_product.map((p) => (
                 <div
                   key={p.id}
                   className="flex items-center justify-between gap-2 rounded-xl border border-brand-900/10 p-3 dark:border-slate-800"
@@ -232,8 +229,8 @@ export function StatsPage() {
                   </div>
                 </div>
               ))}
+              {stats.by_product.length === 0 && <p className="text-base text-brand-900/75 dark:text-slate-300">No products found.</p>}
             </div>
-            )}
           </div>
 
           {/* By customer */}

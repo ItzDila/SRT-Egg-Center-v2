@@ -43,6 +43,7 @@ describe('Step 3 Deliveries & A5 PDF', () => {
     ])
     vi.spyOn(deliveriesApi, 'fetchDeliveryCatalog').mockResolvedValue([
       { id: 'p1', name: 'Eggs', unit: 'eggs', sale_price: 40, available_qty: 20 },
+      { id: 'p2', name: 'Palm Oil', unit: 'L', sale_price: 800, available_qty: 5 },
     ])
     vi.spyOn(deliveriesApi, 'fetchCustomerBalance').mockResolvedValue(500)
     vi.spyOn(deliveriesApi, 'createDelivery').mockRejectedValue(new Error('Network error'))
@@ -52,8 +53,10 @@ describe('Step 3 Deliveries & A5 PDF', () => {
     await waitFor(() => expect(screen.getByText('Lanka Bakers')).toBeInTheDocument())
     fireEvent.click(screen.getByText('Lanka Bakers'))
 
-    await waitFor(() => expect(screen.getByLabelText('Eggs quantity')).toBeInTheDocument())
-    const qtyInput = screen.getByLabelText('Eggs quantity') as HTMLInputElement
+    await waitFor(() => expect(screen.getByLabelText('Eggs loose eggs')).toBeInTheDocument())
+    expect(screen.getByLabelText('Eggs full trays')).toBeInTheDocument()
+    expect(screen.getByLabelText('Palm Oil quantity in litres')).toBeInTheDocument()
+    const qtyInput = screen.getByLabelText('Eggs loose eggs') as HTMLInputElement
 
     // Try selling more than stock (25 > 20)
     fireEvent.change(qtyInput, { target: { value: '25' } })

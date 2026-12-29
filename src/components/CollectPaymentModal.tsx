@@ -123,14 +123,14 @@ export function CollectPaymentModal({
       role="dialog"
       aria-modal="true"
       aria-label={`Collect payment from ${customer.name}`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 sm:p-4"
+      className="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/60 sm:p-4"
     >
       <motion.div
         initial={{ opacity: 0, y: 18, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 14, scale: 0.98 }}
         transition={{ duration: 0.16 }}
-        className="flex h-full w-full flex-col bg-brand-50 text-brand-950 sm:h-auto sm:max-h-[92vh] sm:max-w-lg sm:rounded-2xl sm:border sm:border-brand-900/15 sm:shadow-xl dark:bg-slate-950 dark:text-slate-100 sm:dark:border-slate-800"
+        className="modal-sheet flex h-full w-full flex-col bg-brand-50 text-brand-950 sm:h-auto sm:max-h-[92vh] sm:max-w-lg sm:rounded-2xl sm:border sm:border-brand-900/15 sm:shadow-xl dark:bg-slate-950 dark:text-slate-100 sm:dark:border-slate-800"
       >
         <div className="flex items-center justify-between gap-2 border-b border-brand-900/15 bg-white px-4 py-3 sm:rounded-t-2xl dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2">
@@ -352,7 +352,7 @@ export function CollectPaymentModal({
         </div>
 
         {step === 'entry' && (
-          <div className="border-t border-brand-900/15 bg-white p-4 sm:rounded-b-2xl dark:border-slate-800 dark:bg-slate-900">
+          <div className="modal-footer border-t border-brand-900/15 bg-white p-4 sm:rounded-b-2xl dark:border-slate-800 dark:bg-slate-900">
             <button
               type="button"
               onClick={goToReview}
@@ -364,7 +364,7 @@ export function CollectPaymentModal({
         )}
 
         {step === 'review' && (
-          <div className="border-t border-brand-900/15 bg-white p-4 sm:rounded-b-2xl dark:border-slate-800 dark:bg-slate-900">
+          <div className="modal-footer border-t border-brand-900/15 bg-white p-4 sm:rounded-b-2xl dark:border-slate-800 dark:bg-slate-900">
             <button
               type="button"
               disabled={saving}

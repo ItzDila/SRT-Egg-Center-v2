@@ -26,6 +26,7 @@ import {
   formatColomboDateTime,
   formatLkr,
   formatQty,
+  formatStockQty,
   todayColomboDate,
   type PurchaseItemInput,
   type PurchaseRecord,
@@ -344,7 +345,7 @@ export function StockPage() {
         <EmptyState title="No products found" description="Seed products in Supabase to manage stock." />
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {products.map((p) => {
               const isLow = p.current_qty <= p.low_stock_level
               return (
@@ -367,23 +368,45 @@ export function StockPage() {
                       )}
                     </div>
                     <p className="mt-2 text-2xl font-extrabold text-brand-800 dark:text-brand-400">
-                      {formatQty(p.current_qty, p.unit)}
+                      {formatStockQty(p.current_qty, p.unit)}
                     </p>
                     <div className="mt-2 space-y-0.5 text-sm text-brand-900/80 dark:text-slate-300">
                       <p>Sale price: <strong>{formatLkr(p.sale_price)}</strong></p>
                       <p>Avg cost: <strong>{formatLkr(p.average_cost)}</strong></p>
-                      <p>Low alert at: {formatQty(p.low_stock_level, p.unit)}</p>
+                      <p>Low alert at: {formatStockQty(p.low_stock_level, p.unit)}</p>
                     </div>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <div className="mt-4 grid grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => openAdjustModal(p)}
-                      className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl border border-brand-900/20 bg-brand-50 px-3 text-sm font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-brand-900/20 bg-brand-50 px-2 text-base font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     >
                       <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
                       <span>Adjust</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={openPurchaseModal}
+                      className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-brand-900/20 bg-brand-50 px-2 text-base font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                    >
+                      <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+                      <span>Add purchase</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={p.has_movements}
+                      onClick={() => {
+                        setOpeningProduct(p)
+                        setOpeningQty('')
+                        setOpeningCost('')
+                        setFormError(null)
+                      }}
+                      className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl bg-emerald-800 px-2 text-base font-bold text-white disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-700 dark:disabled:bg-slate-700 dark:disabled:text-slate-300"
+                    >
+                      <PackagePlus className="h-4 w-4" aria-hidden="true" />
+                      <span>{p.has_movements ? 'Opening set' : 'Opening stock'}</span>
                     </button>
                     <button
                       type="button"
@@ -393,25 +416,26 @@ export function StockPage() {
                         setEditLowLevel(String(p.low_stock_level))
                         setFormError(null)
                       }}
-                      className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-brand-900/20 bg-white px-3 text-sm font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-brand-900/20 bg-white px-2 text-base font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     >
                       <Edit3 className="h-4 w-4" aria-hidden="true" />
                       <span>Price</span>
                     </button>
-                    {!p.has_movements && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setOpeningProduct(p)
-                          setOpeningQty('')
-                          setOpeningCost('')
-                          setFormError(null)
-                        }}
-                        className="inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-800 px-3 text-sm font-bold text-white"
-                      >
-                        <PackagePlus className="h-4 w-4" aria-hidden="true" />
-                        <span>Set opening stock</span>
-                      </button>
+                  </div>
+
+                  <div className="mt-4 border-t border-brand-900/10 pt-3 dark:border-slate-800">
+                    <h3 className="text-base font-bold">Recent movement history</h3>
+                    {movements.filter((movement) => movement.product_id === p.id).slice(0, 3).length === 0 ? (
+                      <p className="mt-1 text-base text-brand-900/75 dark:text-slate-300">No stock movements yet.</p>
+                    ) : (
+                      <ul className="mt-1 space-y-1">
+                        {movements.filter((movement) => movement.product_id === p.id).slice(0, 3).map((movement) => (
+                          <li key={movement.id} className="flex flex-wrap justify-between gap-x-3 text-base text-brand-900/80 dark:text-slate-300">
+                            <span>{movement.movement_type}: {movement.qty > 0 ? '+' : ''}{formatQty(movement.qty, p.unit)}</span>
+                            <time dateTime={movement.created_at}>{formatColomboDateTime(movement.created_at)}</time>
+                          </li>
+                        ))}
+                      </ul>
                     )}
                   </div>
                 </article>
@@ -572,22 +596,26 @@ export function StockPage() {
                 <p className="mb-2 font-bold">
                   {p.name} ({p.unit})
                 </p>
-                <div className="grid grid-cols-2 gap-2">
-                  <input
-                    type="number"
-                    min="0"
-                    step={p.unit === 'eggs' ? '1' : '0.01'}
-                    inputMode={p.unit === 'eggs' ? 'numeric' : 'decimal'}
-                    placeholder={`Qty (${p.unit})`}
-                    value={purchaseLines[p.id]?.qty ?? ''}
-                    onChange={(e) =>
-                      setPurchaseLines({
-                        ...purchaseLines,
-                        [p.id]: { ...purchaseLines[p.id], qty: e.target.value },
-                      })
-                    }
-                    className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                  />
+                <div className={p.unit === 'eggs' ? 'space-y-2' : 'grid grid-cols-2 gap-2'}>
+                  {p.unit === 'eggs' ? (
+                    <EggQuantityFields
+                      label={`${p.name} purchase quantity`}
+                      value={purchaseLines[p.id]?.qty ?? ''}
+                      onChange={(qty) => setPurchaseLines({ ...purchaseLines, [p.id]: { ...purchaseLines[p.id], qty } })}
+                    />
+                  ) : (
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      inputMode="decimal"
+                      aria-label={`${p.name} quantity in litres`}
+                      placeholder="Qty (L)"
+                      value={purchaseLines[p.id]?.qty ?? ''}
+                      onChange={(e) => setPurchaseLines({ ...purchaseLines, [p.id]: { ...purchaseLines[p.id], qty: e.target.value } })}
+                      className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    />
+                  )}
                   <input
                     type="number"
                     min="0"
@@ -636,14 +664,14 @@ export function StockPage() {
               </p>
             )}
             <p className="text-sm text-brand-900/80 dark:text-slate-300">
-              Current stock: <strong>{formatQty(adjustProduct.current_qty, adjustProduct.unit)}</strong>. Use a minus sign (e.g. -5) for broken or spoiled items.
+              Current stock: <strong>{formatStockQty(adjustProduct.current_qty, adjustProduct.unit)}</strong>. Use a minus sign (e.g. -5 eggs) for broken or spoiled items.
             </p>
             <div>
               <label className="mb-1 block text-sm font-semibold">Quantity change ({adjustProduct.unit})</label>
               <input
                 type="number"
                 step={adjustProduct.unit === 'eggs' ? '1' : '0.01'}
-                inputMode="decimal"
+                inputMode={adjustProduct.unit === 'eggs' ? 'numeric' : 'decimal'}
                 value={adjustQty}
                 onChange={(e) => setAdjustQty(e.target.value)}
                 placeholder="e.g. -10 or 5"
@@ -685,15 +713,20 @@ export function StockPage() {
             </p>
             <div>
               <label className="mb-1 block text-sm font-semibold">Opening quantity ({openingProduct.unit})</label>
-              <input
-                type="number"
-                min="0"
-                step={openingProduct.unit === 'eggs' ? '1' : '0.01'}
-                inputMode={openingProduct.unit === 'eggs' ? 'numeric' : 'decimal'}
-                value={openingQty}
-                onChange={(e) => setOpeningQty(e.target.value)}
-                className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-              />
+              {openingProduct.unit === 'eggs' ? (
+                <EggQuantityFields label="Opening egg quantity" value={openingQty} onChange={setOpeningQty} />
+              ) : (
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  inputMode="decimal"
+                  aria-label="Opening stock quantity in litres"
+                  value={openingQty}
+                  onChange={(e) => setOpeningQty(e.target.value)}
+                  className="min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                />
+              )}
             </div>
             <div>
               <label className="mb-1 block text-sm font-semibold">Unit cost (LKR)</label>
@@ -794,5 +827,36 @@ export function StockPage() {
         </Modal>
       )}
     </section>
+  )
+}
+
+function EggQuantityFields({
+  label,
+  value,
+  onChange,
+}: {
+  label: string
+  value: string
+  onChange: (value: string) => void
+}) {
+  const total = Math.max(0, Math.trunc(Number(value) || 0))
+  const trays = Math.floor(total / 30)
+  const loose = total % 30
+
+  return (
+    <fieldset className="space-y-2">
+      <legend className="text-base font-semibold">{label}</legend>
+      <div className="grid grid-cols-2 gap-2">
+        <label className="text-base font-medium">
+          Full trays (30)
+          <input type="number" min="0" step="1" inputMode="numeric" aria-label={`${label} full trays`} value={total ? trays : ''} onChange={(e) => onChange(String(Math.max(0, Math.trunc(Number(e.target.value) || 0)) * 30 + loose))} className="mt-1 min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+        </label>
+        <label className="text-base font-medium">
+          Loose eggs
+          <input type="number" min="0" max="29" step="1" inputMode="numeric" aria-label={`${label} loose eggs`} value={total ? loose : ''} onChange={(e) => onChange(String(trays * 30 + Math.min(29, Math.max(0, Math.trunc(Number(e.target.value) || 0)))))} className="mt-1 min-h-12 w-full rounded-xl border border-brand-900/25 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+        </label>
+      </div>
+      <p className="text-base text-brand-900/75 dark:text-slate-300">Total: {total} eggs</p>
+    </fieldset>
   )
 }

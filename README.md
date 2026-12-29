@@ -38,7 +38,7 @@ npm audit          # dependency vulnerability check
 
 Follow **[supabase/README.md](supabase/README.md)**. In short:
 
-1. Run migrations `0001` → `0007` in order in the Supabase SQL Editor (or with the Supabase CLI).
+1. Run migrations `0001` → `0008` in order in the Supabase SQL Editor (or with the Supabase CLI).
 2. Create the first owner login + profile.
 3. Deploy the `admin-users` Edge Function (used by the owner's **Users** screen).
 4. Run the verification SQL files in `supabase/tests/`.
@@ -67,7 +67,7 @@ src/
   pages/        login, deliveries, owner pages (Stats, Stock, Collect, Users, ...)
   test/         Vitest + Testing Library tests
 supabase/
-  migrations/   0001 ... 0007 (append-only; never edit an applied migration)
+  migrations/   0001 ... 0008 (append-only; never edit an applied migration)
   functions/    admin-users Edge Function (owner-only user management)
   tests/        transactional SQL verification scripts (roll back after running)
   README.md     setup + deploy + verification steps
