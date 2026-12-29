@@ -18,6 +18,9 @@
 .bg-emerald-800 { background-color: #166534; }
 .hover\:bg-emerald-900:hover { background-color: #14532d; }
 
+.modal-centered { align-items: center !important; justify-content: center !important; padding: 1rem !important; }
+.modal-centered .modal-panel { display: block; width: min(32rem, 100%); height: auto; max-height: calc(100dvh - 2rem); overflow-y: auto; border-radius: 1rem; padding: 1rem; }
+
 .theme-toggle { border-color: #d9e2e5; background: #f6f9f9; color: #34464a; }
 .theme-toggle:hover { border-color: #9dc9c1; background: #edf7f4; }
 .theme-toggle-icon { background: #fff; color: #b7791f; box-shadow: 0 1px 2px rgb(15 23 42 / 10%); }
@@ -40,6 +43,7 @@
   .mobile-nav a { min-width: 0; }
   .mobile-nav a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .modal-overlay { align-items: stretch !important; padding: 0 !important; }
+  .modal-centered .modal-panel { width: min(100%, 32rem) !important; height: auto !important; max-height: min(85dvh, 48rem) !important; border: 1px solid rgb(23 68 64 / 16%); }
   .modal-sheet { width: 100% !important; height: 100dvh !important; max-height: 100dvh !important; max-width: none !important; border-radius: 0 !important; }
   .modal-footer { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
   .modal-panel { display: flex; height: 100dvh; max-height: 100dvh; flex-direction: column; overflow: hidden; border: 0; border-radius: 0; padding: 0; }

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { AlertTriangle, Download, TrendingUp } from 'lucide-react'
 import { EmptyState, ErrorState, LoadingState } from '../../components/PageState'
 import { useFeedback } from '../../context/FeedbackContext'
+import { translate, useLanguage } from '../../context/LanguageContext'
 import { colomboDateOffset, colomboMonthStart, fetchOwnerStats } from '../../lib/stats'
 import { downloadStatsCsv } from '../../lib/statsCsv'
 import { formatColomboDateTime, formatColomboDay, formatLkr, formatQty, todayColomboDate } from '../../types/masterData'
@@ -10,6 +11,7 @@ import type { OwnerStats } from '../../types/stats'
 type Preset = 'today' | 'week' | 'month' | 'custom'
 
 export function StatsPage() {
+  const { language } = useLanguage()
   const today = todayColomboDate()
   const { notify } = useFeedback()
   const [preset, setPreset] = useState<Preset>('today')
@@ -91,9 +93,9 @@ export function StatsPage() {
     <section className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b-4 border-brand-400 pb-3">
         <div>
-          <h1 className="text-2xl font-bold text-brand-950 dark:text-white">Stats</h1>
+          <h1 className="text-2xl font-bold text-brand-950 dark:text-white">{translate('Stats', language)}</h1>
           <p className="text-sm text-brand-900/80 dark:text-slate-300">
-            Sales, cost, gross profit, and balances (Asia/Colombo)
+            {translate('Sales, cost, gross profit, and balances (Asia/Colombo)', language)}
           </p>
         </div>
         <button
@@ -103,7 +105,7 @@ export function StatsPage() {
           className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-4 py-3 text-base font-bold text-white shadow-xs transition-transform active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Download className="h-5 w-5" aria-hidden="true" />
-          <span>Download CSV</span>
+          <span>{translate('Download CSV', language)}</span>
         </button>
       </div>
 
@@ -121,7 +123,7 @@ export function StatsPage() {
                   : 'border border-brand-900/20 bg-white text-brand-950 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100'
               }`}
             >
-              {p}
+              {translate(p === 'today' ? 'Today' : p === 'week' ? 'Week' : p === 'month' ? 'Month' : 'Custom', language)}
             </button>
           ))}
         </div>
@@ -130,14 +132,14 @@ export function StatsPage() {
           <div className="grid grid-cols-2 gap-2">
             <input
               type="date"
-              aria-label="Start date"
+              aria-label={translate('Start date', language)}
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
               className="min-h-12 rounded-xl border border-brand-900/20 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
             />
             <input
               type="date"
-              aria-label="End date"
+              aria-label={translate('End date', language)}
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
               className="min-h-12 rounded-xl border border-brand-900/20 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-900 dark:text-white"
@@ -168,14 +170,14 @@ export function StatsPage() {
 
           {/* Summary cards */}
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <MetricCard label="Sales" value={formatLkr(stats.sales)} highlight />
-            <MetricCard label="Cost of goods" value={formatLkr(stats.cogs)} />
-            <MetricCard label="Gross profit" value={formatLkr(stats.gross_profit)} highlight />
-            <MetricCard label="Gross margin" value={`${stats.gross_margin_pct.toFixed(1)}%`} />
-            <MetricCard label="Money collected" value={formatLkr(stats.collected)} />
-            <MetricCard label="Total outstanding" value={formatLkr(stats.total_outstanding)} />
-            <MetricCard label="Stock value" value={formatLkr(stats.stock_value)} />
-            <MetricCard label="Breakage / spoilage" value={formatLkr(stats.loss_value)} danger={stats.loss_value > 0} />
+            <MetricCard label={translate('Sales', language)} value={formatLkr(stats.sales)} highlight />
+            <MetricCard label={translate('Cost of goods', language)} value={formatLkr(stats.cogs)} />
+            <MetricCard label={translate('Gross profit', language)} value={formatLkr(stats.gross_profit)} highlight />
+            <MetricCard label={translate('Gross margin', language)} value={`${stats.gross_margin_pct.toFixed(1)}%`} />
+            <MetricCard label={translate('Money collected', language)} value={formatLkr(stats.collected)} />
+            <MetricCard label={translate('Total outstanding', language)} value={formatLkr(stats.total_outstanding)} />
+            <MetricCard label={translate('Stock value', language)} value={formatLkr(stats.stock_value)} />
+            <MetricCard label={translate('Breakage / spoilage', language)} value={formatLkr(stats.loss_value)} danger={stats.loss_value > 0} />
           </div>
 
           {/* Trend chart */}
@@ -183,7 +185,7 @@ export function StatsPage() {
             <div className="rounded-2xl border border-brand-900/15 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="mb-3 flex items-center gap-2">
                 <TrendingUp className="h-5 w-5 text-brand-700 dark:text-brand-400" aria-hidden="true" />
-                <h2 className="text-lg font-bold">Daily Sales &amp; Profit</h2>
+                <h2 className="text-lg font-bold">{translate('Daily Sales & Profit', language)}</h2>
               </div>
               <div className="space-y-2">
                 {stats.daily_trend.slice(-14).map((d) => (
@@ -191,7 +193,7 @@ export function StatsPage() {
                     <div className="flex justify-between font-semibold">
                       <span>{d.day}</span>
                       <span>
-                        Sales {formatLkr(d.sales, 0)} • Profit {formatLkr(d.profit, 0)}
+                        {translate('Sales', language)} {formatLkr(d.sales, 0)} • {translate('Profit', language)} {formatLkr(d.profit, 0)}
                       </span>
                     </div>
                     <div className="h-3 w-full overflow-hidden rounded-full bg-brand-100 dark:bg-slate-800">
@@ -208,7 +210,7 @@ export function StatsPage() {
 
           {/* By product */}
           <div className="rounded-2xl border border-brand-900/15 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="mb-3 text-lg font-bold">Profit by product</h2>
+            <h2 className="mb-3 text-lg font-bold">{translate('Profit by product', language)}</h2>
             <div className="space-y-2">
               {stats.by_product.map((p) => (
                 <div
@@ -218,25 +220,25 @@ export function StatsPage() {
                   <div>
                     <p className="font-bold">{p.name}</p>
                     <p className="text-sm text-brand-900/75 dark:text-slate-300">
-                      Sold {formatQty(p.qty, p.unit)} • Sales {formatLkr(p.sales)}
+                      {translate('Sold', language)} {formatQty(p.qty, p.unit)} • {translate('Sales', language)} {formatLkr(p.sales)}
                     </p>
                   </div>
                   <div className="text-right">
                     <p className="font-extrabold text-brand-800 dark:text-brand-400">
                       {formatLkr(p.profit)}
                     </p>
-                    <p className="text-xs font-semibold">{p.margin_pct.toFixed(1)}% margin</p>
+                    <p className="text-xs font-semibold">{p.margin_pct.toFixed(1)}% {translate('margin', language)}</p>
                   </div>
                 </div>
               ))}
-              {stats.by_product.length === 0 && <p className="text-base text-brand-900/75 dark:text-slate-300">No products found.</p>}
+              {stats.by_product.length === 0 && <p className="text-base text-brand-900/75 dark:text-slate-300">{translate('No products found.', language)}</p>}
             </div>
           </div>
 
           {/* By customer */}
           {stats.by_customer.length > 0 && (
             <div className="rounded-2xl border border-brand-900/15 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-              <h2 className="mb-3 text-lg font-bold">Profit by customer</h2>
+              <h2 className="mb-3 text-lg font-bold">{translate('Profit by customer', language)}</h2>
               <div className="space-y-2">
                 {stats.by_customer.map((c) => (
                   <div
@@ -246,14 +248,14 @@ export function StatsPage() {
                     <div>
                       <p className="font-bold">{c.name}</p>
                       <p className="text-sm text-brand-900/75 dark:text-slate-300">
-                        Sales {formatLkr(c.sales)}
+                        {translate('Sales', language)} {formatLkr(c.sales)}
                       </p>
                     </div>
                     <div className="text-right">
                       <p className="font-extrabold text-brand-800 dark:text-brand-400">
                         {formatLkr(c.profit)}
                       </p>
-                      <p className="text-xs font-semibold">{c.margin_pct.toFixed(1)}% margin</p>
+                      <p className="text-xs font-semibold">{c.margin_pct.toFixed(1)}% {translate('margin', language)}</p>
                     </div>
                   </div>
                 ))}
@@ -266,10 +268,10 @@ export function StatsPage() {
             <div className="rounded-2xl border border-brand-900/15 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <h2 className="mb-3 flex items-center gap-2 text-lg font-bold">
                 <AlertTriangle className="h-5 w-5 text-amber-600" aria-hidden="true" />
-                <span>Low stock</span>
+                <span>{translate('Low stock', language)}</span>
               </h2>
               {stats.low_stock.length === 0 ? (
-                <p className="text-sm text-brand-900/75 dark:text-slate-300">All stock levels are healthy.</p>
+                <p className="text-sm text-brand-900/75 dark:text-slate-300">{translate('All stock levels are healthy.', language)}</p>
               ) : (
                 <div className="space-y-2">
                   {stats.low_stock.map((s) => (
@@ -283,7 +285,7 @@ export function StatsPage() {
             </div>
 
             <div className="rounded-2xl border border-brand-900/15 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-              <h2 className="mb-1 text-lg font-bold">Overdue shops</h2>
+              <h2 className="mb-1 text-lg font-bold">{translate('Overdue shops', language)}</h2>
               <p className="mb-3 text-xs text-brand-900/75 dark:text-slate-400">
                 Unpaid for more than 7 days. Payments are applied to the oldest bill first; an opening
                 balance counts from the day the customer was added.

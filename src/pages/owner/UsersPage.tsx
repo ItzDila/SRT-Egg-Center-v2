@@ -24,6 +24,7 @@ import { EmptyState, ErrorState, LoadingState } from '../../components/PageState
 import { UserAvatar } from '../../components/UserAvatar'
 import { useAuth } from '../../context/AuthContext'
 import { useFeedback } from '../../context/FeedbackContext'
+import { translate, useLanguage } from '../../context/LanguageContext'
 import {
   createUser,
   deleteUser,
@@ -45,6 +46,7 @@ function roleSummary(role: UserRole): string {
 
 export function UsersPage() {
   const { profile } = useAuth()
+  const { language } = useLanguage()
   const { confirm, notify } = useFeedback()
   const myId = profile?.id ?? ''
 
@@ -161,18 +163,18 @@ export function UsersPage() {
     <section className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-brand-900/10 pb-5 dark:border-slate-800">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700 dark:text-brand-300">Workspace administration</p>
-          <h1 className="mt-1 text-3xl font-bold tracking-tight text-brand-950 dark:text-white">Users</h1>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700 dark:text-brand-300">{translate('Workspace administration', language)}</p>
+          <h1 className="mt-1 text-3xl font-bold tracking-tight text-brand-950 dark:text-white">{translate('Users', language)}</h1>
           <p className="mt-1 text-sm text-brand-900/70 dark:text-slate-300">
-            Manage access and account security for your team.
+            {translate('Manage access and account security for your team.', language)}
           </p>
         </div>
         <div className="flex w-full gap-2 sm:w-auto">
-          <button type="button" onClick={() => void load()} disabled={loading} aria-label="Refresh users" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-brand-900/15 bg-white px-3 text-sm font-semibold text-brand-900 transition hover:bg-brand-50 disabled:opacity-50 sm:px-4 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
-            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" /><span className="hidden sm:inline">Refresh</span>
+          <button type="button" onClick={() => void load()} disabled={loading} aria-label={translate('Refresh users', language)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-brand-900/15 bg-white px-3 text-sm font-semibold text-brand-900 transition hover:bg-brand-50 disabled:opacity-50 sm:px-4 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" /><span className="hidden sm:inline">{translate('Refresh', language)}</span>
           </button>
           <button type="button" onClick={() => setAddOpen(true)} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-900 sm:flex-none">
-            <UserPlus className="h-4 w-4" aria-hidden="true" /><span>Add user</span>
+            <UserPlus className="h-4 w-4" aria-hidden="true" /><span>{translate('Add user', language)}</span>
           </button>
         </div>
       </div>

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { Modal } from '../../components/Modal'
 import { useFeedback } from '../../context/FeedbackContext'
+import { translate, useLanguage } from '../../context/LanguageContext'
 import { EmptyState, ErrorState, LoadingState } from '../../components/PageState'
 import {
   adjustStock,
@@ -37,6 +38,7 @@ import {
 
 export function StockPage() {
   const { confirm, notify } = useFeedback()
+  const { language } = useLanguage()
   const [products, setProducts] = useState<StockSummaryItem[]>([])
   const [suppliers, setSuppliers] = useState<Supplier[]>([])
   const [purchases, setPurchases] = useState<PurchaseRecord[]>([])
@@ -315,9 +317,9 @@ export function StockPage() {
     <section className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b-4 border-brand-400 pb-3">
         <div>
-          <h1 className="text-2xl font-bold text-brand-950 dark:text-white">Stock</h1>
+          <h1 className="text-2xl font-bold text-brand-950 dark:text-white">{translate('Stock', language)}</h1>
           <p className="text-sm text-brand-900/80 dark:text-slate-300">
-            Live quantities, average cost, purchases, and adjustments
+            {translate('Live quantities, average cost, purchases, and adjustments', language)}
           </p>
         </div>
         <button
@@ -326,7 +328,7 @@ export function StockPage() {
           className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-emerald-800 px-4 py-3 text-base font-bold text-white shadow-xs"
         >
           <ShoppingCart className="h-5 w-5" aria-hidden="true" />
-          <span>Add purchase</span>
+          <span>{translate('Add purchase', language)}</span>
         </button>
       </div>
 
@@ -351,7 +353,7 @@ export function StockPage() {
               return (
                 <article
                   key={p.id}
-                  className={`flex flex-col justify-between rounded-2xl border bg-white p-4 shadow-xs dark:bg-slate-900 ${
+                  className={`flex flex-col rounded-2xl border bg-white p-4 shadow-xs dark:bg-slate-900 ${
                     isLow
                       ? 'border-amber-500 ring-1 ring-amber-400/50'
                       : 'border-brand-900/15 dark:border-slate-800'
@@ -359,11 +361,11 @@ export function StockPage() {
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <h2 className="text-lg font-bold text-brand-950 dark:text-white">{p.name}</h2>
+                      <h2 className="text-lg font-bold text-brand-950 dark:text-white">{translate(p.name, language)}</h2>
                       {isLow && (
                         <span className="inline-flex items-center gap-1 rounded-lg bg-amber-100 px-2 py-1 text-xs font-bold text-amber-900 dark:bg-amber-950 dark:text-amber-300">
                           <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                          Low
+                          {translate('Low', language)}
                         </span>
                       )}
                     </div>
@@ -371,9 +373,9 @@ export function StockPage() {
                       {formatStockQty(p.current_qty, p.unit)}
                     </p>
                     <div className="mt-2 space-y-0.5 text-sm text-brand-900/80 dark:text-slate-300">
-                      <p>Sale price: <strong>{formatLkr(p.sale_price)}</strong></p>
-                      <p>Avg cost: <strong>{formatLkr(p.average_cost)}</strong></p>
-                      <p>Low alert at: {formatStockQty(p.low_stock_level, p.unit)}</p>
+                      <p>{translate('Sale price:', language)} <strong>{formatLkr(p.sale_price)}</strong></p>
+                      <p>{translate('Avg cost:', language)} <strong>{formatLkr(p.average_cost)}</strong></p>
+                      <p>{translate('Low alert at:', language)} {formatStockQty(p.low_stock_level, p.unit)}</p>
                     </div>
                   </div>
 
@@ -384,15 +386,7 @@ export function StockPage() {
                       className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-brand-900/20 bg-brand-50 px-2 text-base font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     >
                       <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-                      <span>Adjust</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={openPurchaseModal}
-                      className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-brand-900/20 bg-brand-50 px-2 text-base font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
-                    >
-                      <ShoppingCart className="h-4 w-4" aria-hidden="true" />
-                      <span>Add purchase</span>
+                      <span>{translate('Adjust', language)}</span>
                     </button>
                     <button
                       type="button"
@@ -406,7 +400,7 @@ export function StockPage() {
                       className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl bg-emerald-800 px-2 text-base font-bold text-white disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-700 dark:disabled:bg-slate-700 dark:disabled:text-slate-300"
                     >
                       <PackagePlus className="h-4 w-4" aria-hidden="true" />
-                      <span>{p.has_movements ? 'Opening set' : 'Opening stock'}</span>
+                      <span>{translate(p.has_movements ? 'Opening set' : 'Opening stock', language)}</span>
                     </button>
                     <button
                       type="button"
@@ -419,20 +413,20 @@ export function StockPage() {
                       className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-brand-900/20 bg-white px-2 text-base font-semibold text-brand-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     >
                       <Edit3 className="h-4 w-4" aria-hidden="true" />
-                      <span>Price</span>
+                      <span>{translate('Price', language)}</span>
                     </button>
                   </div>
 
                   <div className="mt-4 border-t border-brand-900/10 pt-3 dark:border-slate-800">
-                    <h3 className="text-base font-bold">Recent movement history</h3>
-                    {movements.filter((movement) => movement.product_id === p.id).slice(0, 3).length === 0 ? (
-                      <p className="mt-1 text-base text-brand-900/75 dark:text-slate-300">No stock movements yet.</p>
+                    <h3 className="text-base font-bold text-brand-900/75 dark:text-slate-300">{translate('Recent movements', language)}</h3>
+                    {movements.filter((movement) => movement.product_id === p.id).slice(0, 2).length === 0 ? (
+                      <p className="mt-1 text-base text-brand-900/75 dark:text-slate-300">{translate('No movements yet.', language)}</p>
                     ) : (
-                      <ul className="mt-1 space-y-1">
-                        {movements.filter((movement) => movement.product_id === p.id).slice(0, 3).map((movement) => (
-                          <li key={movement.id} className="flex flex-wrap justify-between gap-x-3 text-base text-brand-900/80 dark:text-slate-300">
-                            <span>{movement.movement_type}: {movement.qty > 0 ? '+' : ''}{formatQty(movement.qty, p.unit)}</span>
-                            <time dateTime={movement.created_at}>{formatColomboDateTime(movement.created_at)}</time>
+                      <ul className="mt-2 space-y-1.5">
+                        {movements.filter((movement) => movement.product_id === p.id).slice(0, 2).map((movement) => (
+                          <li key={movement.id} className="flex items-center justify-between gap-2 text-base text-brand-900/80 dark:text-slate-300">
+                            <span className="min-w-0 truncate capitalize">{movement.movement_type}</span>
+                            <span className="shrink-0 font-semibold">{movement.qty > 0 ? '+' : ''}{formatQty(movement.qty, p.unit)}</span>
                           </li>
                         ))}
                       </ul>

@@ -1,8 +1,11 @@
 import { BarChart3, Boxes, Factory, HandCoins, LogOut, Menu, ShieldCheck, Store, Truck, Users } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { UserAvatar } from '../components/UserAvatar'
+import { ContextHelp } from '../components/ContextHelp'
 import { useAuth } from '../context/AuthContext'
 import { ThemeToggleButton } from '../context/ThemeContext'
+import { LanguageToggleButton } from '../context/LanguageContext'
+import { translate, useLanguage } from '../context/LanguageContext'
 
 const mobileNavItems = [
   { to: '/owner/stats', label: 'Home', icon: BarChart3 },
@@ -24,6 +27,7 @@ const desktopNavItems = [
 
 export function OwnerLayout() {
   const { profile, signOut } = useAuth()
+  const { language } = useLanguage()
 
   return (
     <div className="app-shell min-h-screen bg-slate-50 text-slate-950 dark:bg-slate-950 dark:text-slate-100">
@@ -36,6 +40,8 @@ export function OwnerLayout() {
             <div className="hidden min-w-0 md:flex md:items-center md:gap-2"><UserAvatar name={profile?.full_name ?? 'Owner'} role="owner" size="sm" /><span className="max-w-40 truncate text-sm font-semibold text-slate-700 dark:text-slate-200">{profile?.full_name ?? 'Owner'}</span><span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">OWNER</span></div>
           </div>
           <div className="flex shrink-0 items-center gap-2">
+            <ContextHelp />
+            <LanguageToggleButton />
             <ThemeToggleButton />
             <button type="button" onClick={() => void signOut()} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-900" aria-label="Log out"><LogOut className="h-4 w-4" aria-hidden="true" /><span className="hidden sm:inline">Log out</span></button>
           </div>
@@ -47,7 +53,7 @@ export function OwnerLayout() {
           <div className="sticky top-24">
             <p className="mb-3 px-3 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">Workspace</p>
             <nav aria-label="Owner desktop navigation" className="space-y-1">
-              {desktopNavItems.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} className={({ isActive }) => `group flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors ${isActive ? 'bg-brand-50 text-brand-800 ring-1 ring-brand-200/70 dark:bg-brand-950/50 dark:text-brand-200 dark:ring-brand-900' : 'text-slate-600 hover:bg-white hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-900 dark:hover:text-white'}`}><Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" /><span>{label}</span></NavLink>)}
+              {desktopNavItems.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} className={({ isActive }) => `group flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors ${isActive ? 'bg-brand-50 text-brand-800 ring-1 ring-brand-200/70 dark:bg-brand-950/50 dark:text-brand-200 dark:ring-brand-900' : 'text-slate-600 hover:bg-white hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-900 dark:hover:text-white'}`}><Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" /><span>{translate(label, language)}</span></NavLink>)}
             </nav>
             <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"><div className="mb-2 flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white"><ShieldCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />Secure workspace</div><p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">Account access is managed by your owner team.</p></div>
           </div>
@@ -57,7 +63,7 @@ export function OwnerLayout() {
       </div>
 
       <nav aria-label="Owner navigation" className="mobile-nav fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/80 bg-white/95 px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-8px_28px_rgba(15,23,42,0.06)] backdrop-blur-xl lg:hidden dark:border-slate-800 dark:bg-slate-950/95">
-        <div className="mx-auto grid max-w-xl grid-cols-5 gap-1">{mobileNavItems.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} className={({ isActive }) => `flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[10px] font-semibold transition-colors ${isActive ? 'bg-brand-50 text-brand-800 dark:bg-brand-950/60 dark:text-brand-200' : 'text-slate-500 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-900'}`}><Icon className="h-[19px] w-[19px]" aria-hidden="true" /><span>{label}</span></NavLink>)}</div>
+        <div className="mx-auto grid max-w-xl grid-cols-5 gap-1">{mobileNavItems.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} className={({ isActive }) => `flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[10px] font-semibold transition-colors ${isActive ? 'bg-brand-50 text-brand-800 dark:bg-brand-950/60 dark:text-brand-200' : 'text-slate-500 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-900'}`}><Icon className="h-[19px] w-[19px]" aria-hidden="true" /><span>{translate(label, language)}</span></NavLink>)}</div>
       </nav>
     </div>
   )

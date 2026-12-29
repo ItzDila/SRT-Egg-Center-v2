@@ -53,8 +53,28 @@ async function readFunctionError(error: unknown): Promise<string> {
   return fallback
 }
 
+function functionErrorStatus(error: unknown): number | undefined {
+  if (!error || typeof error !== 'object') return undefined
+  const value = error as { status?: unknown; context?: { status?: unknown } }
+  if (typeof value.context?.status === 'number') return value.context.status
+  return typeof value.status === 'number' ? value.status : undefined
+}
+
 async function callAdmin<T>(body: Record<string, unknown>): Promise<T> {
-  const { data, error } = await getSupabaseClient().functions.invoke('admin-users', { body })
+  const supabase = getSupabaseClient()
+  let { data, error } = await supabase.functions.invoke('admin-users', { body })
+
+  // Edge Functions can receive an expired bearer token before the client's
+  // automatic refresh has completed. Refresh once and retry the exact request.
+  if (error && functionErrorStatus(error) === 401) {
+    const { data: refreshed, error: refreshError } = await supabase.auth.refreshSession()
+    if (!refreshError && refreshed.session) {
+      const retry = await supabase.functions.invoke('admin-users', { body })
+      data = retry.data
+      error = retry.error
+    }
+  }
+
   if (error) throw new Error(await readFunctionError(error))
   if (data && typeof data === 'object' && 'error' in data) {
     const message = (data as { error?: unknown }).error

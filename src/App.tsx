@@ -3,6 +3,7 @@ import { ProtectedRoute, PublicOnlyRoute } from './components/ProtectedRoute'
 import { AuthProvider, homePathForRole, useAuth } from './context/AuthContext'
 import { FeedbackProvider } from './context/FeedbackContext'
 import { ThemeProvider } from './context/ThemeContext'
+import { LanguageProvider } from './context/LanguageContext'
 import { DeliveryLayout } from './layouts/DeliveryLayout'
 import { OwnerLayout } from './layouts/OwnerLayout'
 import { DeliveriesPage } from './pages/DeliveriesPage'
@@ -62,14 +63,16 @@ export function AppRoutes() {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <FeedbackProvider>
-        <BrowserRouter>
-          <AuthProvider>
-            <AppRoutes />
-          </AuthProvider>
-        </BrowserRouter>
-      </FeedbackProvider>
-    </ThemeProvider>
+    <LanguageProvider>
+      <ThemeProvider>
+        <FeedbackProvider>
+          <BrowserRouter>
+            <AuthProvider>
+              <AppRoutes />
+            </AuthProvider>
+          </BrowserRouter>
+        </FeedbackProvider>
+      </ThemeProvider>
+    </LanguageProvider>
   )
 }
